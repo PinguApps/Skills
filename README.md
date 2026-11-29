@@ -271,3 +271,9 @@ The skill:
 - Replaces tracker setup, issue publication and labels with in-repo file delivery.
 - Reuses accepted testing seams and preserves the upstream specification template.
 - Records complete scope and provenance without creating Linear issues.
+
+### [walk-me-through](skills/walk-me-through/)
+
+Guides you through a request, an earlier list or a Linear issue one step per reply.
+Use `$walk-me-through` to pick up the current conversation, or give it a task or
+issue ID. It waits for your reply before moving on.
