@@ -14,9 +14,10 @@ task is missing or several interpretations would change the first step, ask one
 focused question and wait.
 
 For a Linear issue, use the Linear MCP to retrieve the full issue from the
-intended workspace. Read its acceptance criteria and linked material needed to
-understand the task. Use the issue link when introducing the walkthrough. If
-access is blocked, ask for the missing issue details instead of guessing.
+intended workspace. Ask which workspace to use if it is ambiguous. Read the
+issue's acceptance criteria and any linked material needed to understand the
+task. Use the issue link when introducing the walkthrough. If access is
+blocked, ask for the missing issue details instead of guessing.
 
 The user performs the steps. Use read-only lookups to prepare guidance. Execute
 a task action only if the user explicitly asks you to perform that action. The
