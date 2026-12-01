@@ -170,6 +170,24 @@ worker; that worker owns their dispatch and cleanup.
 Before each new batch, re-prepare/reverify registration as required by the runtime
 setup. Record completed task status, usage and child cleanup before refreshing.
 
+When the assigned diff changes .NET or Blazor behaviour, add the relevant checks
+below to the existing review obligations. Identify the affected code path and the
+evidence that would settle each concern. Use the same guarded source reader and
+named checks as the rest of the review.
+
+- **C# contracts and lifetimes.** Check reachable nulls against caller contracts
+  and nullable settings. Trace who owns disposables and when cleanup runs,
+  including errors and early returns.
+- **Async and queries.** Follow cancellation through asynchronous calls and check
+  how task failures surface. Check when deferred queries execute, which resources
+  must still be alive and whether repeated enumeration repeats meaningful work.
+- **Blazor lifecycle.** When parameters can change or a user can navigate away
+  during an async operation, check whether stale work can overwrite newer state
+  or use disposed resources. Use an available named runtime check for the
+  affected interaction when required by the handoff.
+
+The C# checks draw on [Open CodeReview's C# guidance](https://github.com/alibaba/open-code-review/blob/af97d1e87dc3ce119891b7dfa2a08cee31795efb/internal/config/rules/rule_docs/csharp.md).
+
 The reviewer brief must contain:
 
 ```text
@@ -197,6 +215,10 @@ The runtime fixes the actual worktree, manifest, head and historical refs.
 Review only this range, with unchanged context needed to understand its effects.
 Find concrete scoped failures, broken callers and unmet requirements; avoid scope
 creep and style-only churn. Do not inspect unrelated earlier reviewed changes.
+For a material behaviour change, name the affected caller or user workflow and
+describe what happens before and after, with evidence from the assigned comparison
+sides or relevant checks. Include intentional changes. If a finding already
+describes the impact, report it there once.
 Return APPROVE, CHANGES or a concrete blocker for parent diagnosis, and stable finding IDs with severity
 (blocker/actionable/advisory), file:line, failure scenario, evidence and suggested
 minimal fix. Report checks actually performed, observations and any verification
