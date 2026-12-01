@@ -170,10 +170,11 @@ worker; that worker owns their dispatch and cleanup.
 Before each new batch, re-prepare/reverify registration as required by the runtime
 setup. Record completed task status, usage and child cleanup before refreshing.
 
-When the assigned diff changes .NET or Blazor behaviour, add the relevant checks
-below to the existing review obligations. Identify the affected code path and the
-evidence that would settle each concern. Use the same guarded source reader and
-named checks as the rest of the review.
+Before preparing a reviewer run, select the checks below for .NET or Blazor code
+paths affected by the diff, across all review categories. Add them to the frozen
+run's `obligations` with unique IDs, the affected code paths, the evidence needed
+and any required named-check IDs. Include those IDs and descriptions in the brief's
+progress obligations. Use the guarded source reader and existing named-check handoff.
 
 - **C# contracts and lifetimes.** Check reachable nulls against caller contracts
   and nullable settings. Trace who owns disposables and when cleanup runs,
@@ -215,10 +216,11 @@ The runtime fixes the actual worktree, manifest, head and historical refs.
 Review only this range, with unchanged context needed to understand its effects.
 Find concrete scoped failures, broken callers and unmet requirements; avoid scope
 creep and style-only churn. Do not inspect unrelated earlier reviewed changes.
-For a material behaviour change, name the affected caller or user workflow and
-describe what happens before and after, with evidence from the assigned comparison
-sides or relevant checks. Include intentional changes. If a finding already
-describes the impact, report it there once.
+When a change affects a caller's contract or a user's workflow, include a brief
+behaviour observation in the result. Name the caller or workflow, describe what
+happens before and after, and cite evidence from the assigned comparison sides or
+relevant checks. Include intentional changes. If a finding already describes the
+impact, report it there once.
 Return APPROVE, CHANGES or a concrete blocker for parent diagnosis, and stable finding IDs with severity
 (blocker/actionable/advisory), file:line, failure scenario, evidence and suggested
 minimal fix. Report checks actually performed, observations and any verification
@@ -289,6 +291,11 @@ small auth/config changes can be consequential. Record the minor delta's SHAs,
 verification and why re-review adds no meaningful assurance. Substantial or
 uncertain fixes need another affected review within the cap. Do not claim a model
 approved a revision it did not see.
+
+The parent verifies behaviour observations against the cited evidence and
+records the confirmed observations in the coverage receipt. Reference the
+finding ID when it already accounts for the impact. Keep these observations
+separate from observed proof.
 
 The final coverage receipt records base/head/policy digest, observed proof, primary route and all
 checklists, selected reviewers and covered ranges, parent-verified minor deltas,
