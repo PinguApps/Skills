@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import runtime, { streamUsage, pricingCeiling } from '../scripts/review-runtime.mjs';
 const {pricingGuard, models: modelPolicy} = JSON.parse(readFileSync(new URL('../references/review-policy.json', import.meta.url), 'utf8'));
 
@@ -135,7 +136,7 @@ test('Go Haiku uses Messages and rejects both chat routes and OpenRouter', async
   } finally { rmSync(state, {recursive: true, force: true}); }
 });
 
-test('Go Qwen uses Messages and retains its price reserve when the catalogue omits the tier', async () => {
+test('Go Qwen enforces its fallback price reserve and assignment on plain and gzip Messages requests', async () => {
   const state = mkdtempSync(join(tmpdir(), 'review-runtime-test-'));
   try {
     const run = {id: 'qwen', marker: 'Review-Run-ID: qwen', model: 'opencode-go/qwen3.8-max', effort: 'medium'};
@@ -151,10 +152,40 @@ test('Go Qwen uses Messages and retains its price reserve when the catalogue omi
     assert.equal(transformed.limit.input, 140_000);
     await hooks.get('prompt')({sessionID: 'session', prompt: {text: run.marker}});
     const event = {sessionID: 'session', kind: 'primary', model: {providerID: 'opencode-go', id: 'qwen3.8-max', variant: 'medium'}};
-    const wire = tokens => new Request('https://opencode.ai/inference/go/anthropic/v1/messages',
-      {method: 'POST', body: JSON.stringify({model: 'qwen3.8-max', max_tokens: tokens})});
-    await assert.rejects(hooks.get('http.request')({...event, request: wire(32000)}), /output reserve/);
-    await hooks.get('http.request')({...event, request: wire(8192)});
+    const url = 'https://opencode.ai/inference/go/anthropic/v1/messages';
+    const payload = {model: 'qwen3.8-max', max_tokens: 8192};
+    const json = JSON.stringify(payload);
+    const gzip = gzipSync(json);
+    const send = async (body, encoding) => {
+      const headers = {'content-type': 'application/json'};
+      if (encoding) headers['content-encoding'] = encoding;
+      const request = new Request(url, {method: 'POST', headers, body});
+      const outgoing = {...event, request};
+      await hooks.get('http.request')(outgoing);
+      assert.equal(outgoing.request, request);
+      return request;
+    };
+    for (const [body, encoding] of [[Buffer.from(json)], [gzip, 'GZip'], [gzip]]) {
+      const request = await send(body, encoding);
+      assert.equal(request.headers.get('content-encoding'), encoding ?? null);
+      assert.equal(request.headers.get('content-type'), 'application/json');
+      assert.deepEqual(Buffer.from(await request.arrayBuffer()), body);
+    }
+    await assert.rejects(send(gzipSync('{"model":"other"}')), /wire model/);
+    const excessive = JSON.stringify({...payload, max_tokens: 32000});
+    await assert.rejects(send(excessive), /output reserve/);
+    await assert.rejects(send(gzipSync(excessive), 'gzip'), /output reserve/);
+    await assert.rejects(send(gzipSync(JSON.stringify({...payload, provider: {only: ['pinned']}}))), /unpinned/);
+    for (const [body, encoding, message] of [
+      [gzip.subarray(0, 8), undefined, 'Invalid gzip review request body'],
+      [json, 'gzip', 'Invalid gzip review request body'],
+      [gzip, 'identity', 'Unexpected gzip review request body'],
+      [gzip, 'br', 'Unsupported review request encoding'],
+      [gzip, 'gzip, gzip', 'Unsupported review request encoding'],
+      ['private input', undefined, 'Invalid review request JSON'],
+      [gzipSync('private input'), 'gzip', 'Invalid review request JSON'],
+      ['null', undefined, 'Expected a review request JSON object'],
+    ]) await assert.rejects(send(body, encoding), {message});
   } finally {
     assert.ok(state.startsWith(join(tmpdir(), 'review-runtime-test-')));
     rmSync(state, {recursive: true, force: true});
