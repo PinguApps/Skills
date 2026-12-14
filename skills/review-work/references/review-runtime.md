@@ -68,6 +68,11 @@ when those limits are exceeded. Read larger individual context files in pages.
 Give repository conventions explicitly in the brief or through
 that reader; ambient file instructions and prompt attachments are not review input.
 
+The HTTP hook validates a copy of the outgoing JSON, leaving the wire body intact.
+OpenCode 2.5.1 sets `Content-Encoding: gzip` for gzip requests. If the header
+is absent, the hook also recognises gzip by its first two bytes. Malformed bodies,
+conflicting headers and unsupported encodings block inference.
+
 The HTTP hook leaves response bytes unchanged while recording only generation ID,
 numeric usage, model/effort, request kind, session ID and completion metadata in
 `<run-id>.transport.jsonl`. It never saves request headers, keys or response prose.

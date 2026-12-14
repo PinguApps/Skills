@@ -5,12 +5,34 @@ import { join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { ReviewProgress } from './review-progress.mjs';
 
 const execute = promisify(execFile);
 const markerLines = text => String(text ?? '').split(/\r?\n/).filter(line => /^\s*Review-Run-ID:/.test(line));
 const pickNumbers = (value, keys) => Object.fromEntries(keys.filter(key =>
   typeof value?.[key] === 'number' && Number.isFinite(value[key])).map(key => [key, value[key]]));
+
+async function reviewRequestBody(request) {
+  const encoding = request.headers.get('content-encoding')?.trim().toLowerCase();
+  if (encoding !== undefined && encoding !== 'identity' && encoding !== 'gzip')
+    throw new Error('Unsupported review request encoding');
+  let bytes;
+  try { bytes = new Uint8Array(await request.clone().arrayBuffer()); }
+  catch { throw new Error('Unable to read review request body'); }
+  const gzip = bytes[0] === 0x1f && bytes[1] === 0x8b;
+  if (gzip && encoding === 'identity') throw new Error('Unexpected gzip review request body');
+  if (gzip || encoding === 'gzip') {
+    try { bytes = gunzipSync(bytes); }
+    catch { throw new Error('Invalid gzip review request body'); }
+  }
+  let body;
+  try { body = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes)); }
+  catch { throw new Error('Invalid review request JSON'); }
+  if (!body || typeof body !== 'object' || Array.isArray(body))
+    throw new Error('Expected a review request JSON object');
+  return body;
+}
 
 function capturedUsage(value) {
   const usage = pickNumbers(value, ['prompt_tokens', 'completion_tokens', 'cost', 'input_tokens', 'output_tokens']);
@@ -406,7 +428,7 @@ export default function runtime(configPath) {
           '/inference/go/anthropic/v1/messages' : '/inference/go/openai/v1/chat/completions') : '/api/v1/chat/completions';
         if (url.origin !== (go ? 'https://opencode.ai' : 'https://openrouter.ai') || url.pathname !== expectedPath || url.search)
           throw new Error('Review request differs from its assigned provider endpoint');
-        const body = await event.request.clone().json();
+        const body = await reviewRequestBody(event.request);
         if (body.model !== run.model.slice(run.model.indexOf('/') + 1)) throw new Error('Review wire model differs from its assignment');
         if (go) {
           event.request.headers.set('x-opencode-session', event.sessionID);
