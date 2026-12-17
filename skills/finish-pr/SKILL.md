@@ -6,6 +6,20 @@ disable-model-invocation: true
 
 # Finish PR
 
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> Use manual policy even if the PR says automatic. Preserve draft status and
+> skip readiness promotion. Verify available CI and feedback on the published
+> head. Report local fixes separately and hand off draft-only pending checks
+> without waiting for promotion or merge.
+
 When called within implementation, read and apply complete-work's
 [continuation and stopping contract](../complete-work/SKILL.md#continuation-and-stopping-contract).
 Phase completion returns control to the caller for its next required action.

@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Walk Me Through
 
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
 ## Choose the task
 
 Use the task or Linear issue ID supplied with the invocation. Otherwise, pick up

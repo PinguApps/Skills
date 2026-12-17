@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Test Changes
 
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
 When called within implementation, read and apply complete-work's
 [continuation and stopping contract](../complete-work/SKILL.md#continuation-and-stopping-contract).
 Phase completion returns control to the caller for its next required action.

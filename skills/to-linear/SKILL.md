@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # To Linear
 
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
 Turn the primary source into an approved, ordered backlog. Read and apply [$linear-ticket](../linear-ticket/SKILL.md) before drafting: it owns all individual-ticket content, metadata, estimates, mutations and verification. This workflow owns destination selection, source resolution, slicing, whole-graph review and publication order. Pass its confirmed destination and approved proposal to `linear-ticket`.
 
 ## Process

@@ -6,6 +6,19 @@ disable-model-invocation: true
 
 # Implement Task from Linear
 
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> Carry these limits into complete-work. Keep tickets at the phase actually
+> reached. Run PR reconciliation only for an existing task PR. Report the local
+> or draft handoff without waiting for a merge or claiming ticket closure.
+
 When called within implementation, read and apply complete-work's
 [continuation and stopping contract](../complete-work/SKILL.md#continuation-and-stopping-contract).
 Phase completion returns control to the caller for its next required action.

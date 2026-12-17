@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Plan Cycle
 
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
 For any authorized PR feedback response, follow the shared
 [Copilot policy](../finish-pr/references/copilot.md): submit the fix or an
 evidence-backed explanation of why it cannot or should not be fixed, then resolve
