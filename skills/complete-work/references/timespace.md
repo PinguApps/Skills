@@ -1,11 +1,13 @@
 # TimeSpace project restrictions
 
-Check the original project, current checkout and primary checkout (first entry
+Check the project directory selected before isolation, the current checkout
+and the primary checkout (first entry
 in `git worktree list --porcelain`). Match both absolute and resolved paths
 case-insensitively after normalising separators and dot segments. Match
 `V:/TimeSpace` itself or any descendant, never a sibling such as `V:/TimeSpace2`.
-Any match protects the project. If the original location is uncertain, resolve
-it before restricted actions. Carry the decision, project path and scoped user
+Any match protects the project. If a location cannot be established, keep
+these restrictions until you verify that the project lies outside TimeSpace.
+Carry the decision, project path and scoped user
 grants into every worker, skill, retry and resume, even in another checkout.
 
 These rules take precedence over all skill grants, examples, completion gates
