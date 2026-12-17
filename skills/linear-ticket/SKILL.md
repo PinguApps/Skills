@@ -1,9 +1,13 @@
 ---
 name: linear-ticket
 description: Create or update a Linear ticket, including its description, metadata, estimate, native relations, and saved-field verification. Use for ticket writes within other Linear workflows too.
+disable-model-invocation: true
 ---
 
 # Linear Ticket
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
 
 For any authorized PR feedback response, follow the shared
 [Copilot policy](../finish-pr/references/copilot.md): submit the fix or an

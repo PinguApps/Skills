@@ -1,9 +1,19 @@
 ---
 name: to-spec-local
 description: Wrap the installed to-spec skill to synthesize an in-repository Markdown specification that can be used as the primary source for to-linear.
+disable-model-invocation: true
 ---
 
 # To Spec Local
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
 
 For any authorized PR feedback response, follow the shared
 [Copilot policy](../finish-pr/references/copilot.md): submit the fix or an

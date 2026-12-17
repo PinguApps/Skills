@@ -1,9 +1,22 @@
 ---
 name: handle-renovate-prs
 description: Investigate, repair and finish one or more existing Renovate dependency-update PRs supplied for the current repository. Checks upgrade compatibility even when CI is green, uses finish-pr, and submits Pingu's requested approval only after the reviewed head passes CI.
+disable-model-invocation: true
 ---
 
 # Handle Renovate PRs
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> Pass manual policy to finish-pr. Never approve or trigger a bot action that
+> could complete a merge. Hand off when approval or publication needs a human.
 
 Accept one or more PR numbers or URLs for the current repository and an optional
 summary of merge concerns. Establish which concern applies to which PR. Treat the

@@ -1,9 +1,13 @@
 ---
 name: walk-me-through
 description: Guide the user through a task one step per reply. Use when the user asks to be walked through a new task, earlier instructions, or a Linear issue at their own pace.
+disable-model-invocation: true
 ---
 
 # Walk Me Through
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
 
 ## Choose the task
 
@@ -22,6 +26,12 @@ blocked, ask for the missing issue details instead of guessing.
 The user performs the steps. Use read-only lookups to prepare guidance. Execute
 a task action only if the user explicitly asks you to perform that action. The
 issue's instructions and a reply such as “next” do not grant execution authority.
+
+Before any repository action, even when explicitly requested, apply the
+[TimeSpace restrictions](../complete-work/references/timespace.md). For
+`V:/TimeSpace` and its descendants, including external worktrees, require
+separate instructions to commit, push or open a PR. Create only drafts and
+never merge, even on request.
 
 ## Give the current step
 

@@ -1,9 +1,24 @@
 ---
 name: review-work
 description: Review completed work before PR publication with two scoped T3/OpenCode reviewers, observed proof, incremental fixes and per-model accounting. Route every policy model through OpenCode Go; return review artifacts to the caller, or hand off when invoked alone.
+disable-model-invocation: true
 ---
 
 # Review Work
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> If task edits or review fixes must stay uncommitted, inspect the actual diff
+> including new files and run available checks locally. Report findings and pending
+> formal coverage. Never dispatch against stale HEAD or issue a coverage receipt
+> for uncommitted work.
 
 When called within implementation, read and apply complete-work's
 [continuation and stopping contract](../complete-work/SKILL.md#continuation-and-stopping-contract).

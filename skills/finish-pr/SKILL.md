@@ -1,16 +1,31 @@
 ---
 name: finish-pr
 description: Complete the current PR through conflicts, CI and all incoming review feedback, then merge when green unless human review or a manual handoff was requested. Includes explicit Copilot quota handling and evidence-based settlement of addressed Copilot threads.
+disable-model-invocation: true
 ---
 
 # Finish PR
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> Use manual policy even if the PR says automatic. Preserve draft status and
+> skip readiness promotion. Verify available CI and feedback on the published
+> head. Report local fixes separately and hand off draft-only pending checks
+> without waiting for promotion or merge.
 
 When called within implementation, read and apply complete-work's
 [continuation and stopping contract](../complete-work/SKILL.md#continuation-and-stopping-contract).
 Phase completion returns control to the caller for its next required action.
 
-Own the current PR through verified merge, or a ready unmerged handoff under a
-manual merge policy. This workflow does **not** run pre-PR AI reviewers again.
+Outside TimeSpace, own the PR through verified merge or a ready unmerged
+handoff under a manual merge policy. This workflow does **not** run pre-PR AI reviewers again.
 Post-publication fixes use source verification and relevant tests, commits and
 GitHub replies. Preserve the historical `AI review` accounting section.
 
@@ -47,7 +62,7 @@ Recover merge policy from explicit user instructions, the caller's ledger and th
 PR body. `automatic` is the workflow default; a human-review/no-merge request sets
 `manual` and survives resumes and passing checks. A narrower repository/user grant
 wins. Correct a missing PR-body policy from established context rather than losing
-the hold. An invocation of this skill authorizes scoped fixes, commits, pushes,
+the hold. Outside TimeSpace, invocation authorizes scoped fixes, commits, pushes,
 review replies, eligible Copilot settlement and normal protected merging under
 automatic policy. It does not authorize releases, production changes, force pushes,
 admin bypasses or closing an obsolete PR.

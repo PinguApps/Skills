@@ -1,9 +1,23 @@
 ---
 name: loop-work
 description: Coordinate a Linear backlog through isolated T3 workers using complete-work; workers review and merge their PRs, and the coordinator verifies outcomes and reassesses the backlog.
+disable-model-invocation: true
 ---
 
 # Loop Work
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> Propagate these limits in every worker brief before dispatch. Replace worker
+> merge targets with local or draft handoffs. Keep that worktree and its changes,
+> exclude handed-off tickets from redispatch and leave merge-dependent work pending.
 
 For any authorized PR feedback response, follow the shared
 [Copilot policy](../finish-pr/references/copilot.md): submit the fix or an

@@ -1,9 +1,24 @@
 ---
 name: create-pr
 description: Create or edit a GitHub PR description with safe newline handling and saved-body verification, preserving templates, user story, proof and AI review costs. New PRs require the shared pre-publication review gate.
+disable-model-invocation: true
 ---
 
 # Create PR
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> Require the reviewed head already published or separately authorised for push.
+> Create with draft mode set in the initial request (`draft: true` or `--draft`).
+> Verify the saved draft flag. If unsupported, stop before submission. Preserve
+> existing PR state on edits.
 
 When called within implementation, read and apply complete-work's
 [continuation and stopping contract](../complete-work/SKILL.md#continuation-and-stopping-contract).

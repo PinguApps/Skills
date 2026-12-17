@@ -1,9 +1,24 @@
 ---
 name: complete-work
 description: Implement supplied work in an isolated branch/worktree, commit coherent chunks, verify and review it with the shared model policy before opening a PR, then finish CI/feedback and merge unless human review or a manual handoff was requested.
+disable-model-invocation: true
 ---
 
 # Complete Work
+
+Run only on an explicit user invocation or a direct call from another skill.
+A matching plain-English request alone does not invoke this skill.
+
+> **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
+> the [project restrictions](../complete-work/references/timespace.md) for each
+> project. Only for `V:/TimeSpace` and its descendants (including their external
+> worktrees), apply the following exceptions. Require separate
+> explicit user instructions to commit, push or open a PR. Draft only. Never merge.
+>
+> Local branch setup suffices without push permission. Skip remote prerequisites
+> for local work. Implement, verify and inspect the full diff. Run formal review
+> only on a complete committed snapshot. Stop at the authorised local or draft
+> handoff even if the continuation contract would normally require publication.
 
 ## Continuation and stopping contract
 
