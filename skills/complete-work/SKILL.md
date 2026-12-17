@@ -1,6 +1,7 @@
 ---
 name: complete-work
 description: Implement supplied work in an isolated branch/worktree, commit coherent chunks, verify and review it with the shared model policy before opening a PR, then finish CI/feedback and merge unless human review or a manual handoff was requested.
+disable-model-invocation: true
 ---
 
 # Complete Work

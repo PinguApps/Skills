@@ -1,6 +1,7 @@
 ---
 name: finish-pr
 description: Complete the current PR through conflicts, CI and all incoming review feedback, then merge when green unless human review or a manual handoff was requested. Includes explicit Copilot quota handling and evidence-based settlement of addressed Copilot threads.
+disable-model-invocation: true
 ---
 
 # Finish PR

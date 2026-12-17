@@ -1,6 +1,7 @@
 ---
 name: review-work
 description: Review completed work before PR publication with two scoped T3/OpenCode reviewers, observed proof, incremental fixes and per-model accounting. Route every policy model through OpenCode Go; return review artifacts to the caller, or hand off when invoked alone.
+disable-model-invocation: true
 ---
 
 # Review Work

@@ -1,6 +1,7 @@
 ---
 name: create-pr
 description: Create or edit a GitHub PR description with safe newline handling and saved-body verification, preserving templates, user story, proof and AI review costs. New PRs require the shared pre-publication review gate.
+disable-model-invocation: true
 ---
 
 # Create PR

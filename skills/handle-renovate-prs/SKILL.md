@@ -1,6 +1,7 @@
 ---
 name: handle-renovate-prs
 description: Investigate, repair and finish one or more existing Renovate dependency-update PRs supplied for the current repository. Checks upgrade compatibility even when CI is green, uses finish-pr, and submits Pingu's requested approval only after the reviewed head passes CI.
+disable-model-invocation: true
 ---
 
 # Handle Renovate PRs

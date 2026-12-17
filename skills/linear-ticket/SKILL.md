@@ -1,6 +1,7 @@
 ---
 name: linear-ticket
 description: Create or update a Linear ticket, including its description, metadata, estimate, native relations, and saved-field verification. Use for ticket writes within other Linear workflows too.
+disable-model-invocation: true
 ---
 
 # Linear Ticket

@@ -1,6 +1,7 @@
 ---
 name: loop-work
 description: Coordinate a Linear backlog through isolated T3 workers using complete-work; workers review and merge their PRs, and the coordinator verifies outcomes and reassesses the backlog.
+disable-model-invocation: true
 ---
 
 # Loop Work

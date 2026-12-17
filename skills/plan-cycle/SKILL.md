@@ -1,6 +1,7 @@
 ---
 name: plan-cycle
 description: Select existing Linear backlog issues to fill the next cycle, top up the current cycle or add individual cycle work within capacity and dependencies.
+disable-model-invocation: true
 ---
 
 # Plan Cycle

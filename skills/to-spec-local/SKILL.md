@@ -1,6 +1,7 @@
 ---
 name: to-spec-local
 description: Wrap the installed to-spec skill to synthesize an in-repository Markdown specification that can be used as the primary source for to-linear.
+disable-model-invocation: true
 ---
 
 # To Spec Local

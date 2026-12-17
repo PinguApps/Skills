@@ -1,6 +1,7 @@
 ---
 name: walk-me-through
 description: Guide the user through a task one step per reply. Use when the user asks to be walked through a new task, earlier instructions, or a Linear issue at their own pace.
+disable-model-invocation: true
 ---
 
 # Walk Me Through
