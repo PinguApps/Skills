@@ -22,6 +22,13 @@ and automatic merge policies. Skill invocation alone grants none of these action
 - Never merge a PR, even on explicit request. Never enable auto-merge, enqueue,
   delegate a merge or trigger equivalent automation.
 
+Immediately before any action that could complete a merge (including a push,
+check rerun or thread resolution), check affected PRs for existing auto-merge,
+queue entries and bot automation. If enrolled, withdraw only with authority
+and verify removal before proceeding. If you cannot verify that the action is
+safe, withhold it and report the blocker. A local manual policy alone cannot
+prevent a server-side merge.
+
 One instruction can name multiple actions. Each grant covers only the named work
 and scope. A PR request alone cannot authorise a missing push or commit. Keep
 all other safeguards and review requirements. Complete independent local work,

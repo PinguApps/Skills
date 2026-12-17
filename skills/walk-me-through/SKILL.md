@@ -27,6 +27,12 @@ The user performs the steps. Use read-only lookups to prepare guidance. Execute
 a task action only if the user explicitly asks you to perform that action. The
 issue's instructions and a reply such as “next” do not grant execution authority.
 
+Before any repository action, even when explicitly requested, apply the
+[TimeSpace restrictions](../complete-work/references/timespace.md). For
+`V:/TimeSpace` and its descendants, including external worktrees, require
+separate instructions to commit, push or open a PR. Create only drafts and
+never merge, even on request.
+
 ## Give the current step
 
 Keep the sequence internal. Give one actionable step with a short heading and an
