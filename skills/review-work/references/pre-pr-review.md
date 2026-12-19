@@ -89,7 +89,7 @@ Code bands require both limits: small 500 lines/10 files, standard 4,000/60,
 large 10,000/120, very large above either large limit. Documentation uses small
 2,000/30, standard 20,000/150, then large. Count additions plus deletions after
 exclusions. Never add documentation volume to code thresholds. Batch large scopes
-by coherent areas. Only the policy's explicit size variants change the pair. Keep generated or
+by coherent areas. The current policy uses the same pair at every size. Keep generated or
 vendored text counted, but review provenance and real consumer compatibility when
 those are its meaningful risks. No meaningful source is excluded merely for size.
 
@@ -104,7 +104,7 @@ automatic reviewer. Pure documentation growth does not trigger it.
 Exactly two distinct models initially review all included content. For a mixture,
 each leads one selected category while both remain responsible for the complete
 diff, all checklists and interactions. A UI/documentation mixture therefore uses
-MiniMax medium and Haiku medium, not four reviewers or two disjoint partial reviews.
+MiniMax medium and DeepSeek high, not four reviewers or two disjoint partial reviews.
 
 The helper requires explicit area mappings to prove a mixture. Each selected area
 must represent at least 20% of review work and contain at least 100 changed code
@@ -118,8 +118,7 @@ other assigned model so two distinct reviewers remain.
 
 Any security or state checklist retains its full highest-priority protected pair,
 regardless of documentation/UI volume. Both still cover other categories. Without
-two substantial areas, use the primary category's complete pair. Variants use the
-selected area's volume when mixed and the complete task volume otherwise.
+two substantial areas, use the primary category's complete pair.
 Routing uses the full task range even for batches and incremental fix scopes;
 a small recheck must not erase original responsibilities. Record area mappings,
 shares, selected leads and exceptions in the receipt.
@@ -139,14 +138,18 @@ accepting coverage. A failed guard or unavailable plugin is an operational block
 
 Discover T3 capabilities once before first delegation. Use `delegate_task`, role
 `review`, shared isolation (the parent worktree), with OpenCode as the runner and
-the exact policy model. Every accepted model uses `opencode-go/...`, including
-Haiku as `opencode-go/claude-haiku-5-5`. For a named effort, set
-`target.options.variant` explicitly. Kimi K2.7 has no Go variant:
-record `default` and pass `target.options: {}` to clear inherited options rather
-than sending an unsupported `thinking` setting. Qwen uses `medium`; other named
-efforts remain as recorded by the policy. Verify the live catalogue's IDs,
+the exact policy model. Every accepted model uses `opencode-go/...`. Set
+`target.options.variant` to the exact recorded effort. Verify the live catalogue's IDs,
 variants, tools and image capabilities before dispatch; new specialists need a
 small guarded trial before promotion. A trial is calibration, not source approval.
+
+During the Hy4 Flash high trial, use its normal documentation slot alongside
+DeepSeek. For mixed changes, follow the helper's selected leads. In the review
+ledger, compare verified findings unique to each reviewer, misses identified by
+the other reviewer, completion failures and reported Go allowance. Retain the
+trial designation until the user decides whether to keep it. If Hy4 fails,
+follow the normal recovery rules starting with GLM for documentation.
+
 Use only the policy allowlist: GLM-5.2, Google/Gemini models, Sonnet, Step, GPT and
 free aliases have no assignment, including fallbacks or auxiliary calls.
 Neither provider may silently replace the assigned model or endpoint.
@@ -154,7 +157,7 @@ Do not pin/order upstream hosts. Verify
 the effective variant/settings and no unexpected auxiliary model calls. Unsupported
 settings or an unavailable assigned model are operational blockers, not approval.
 
-Name every reviewer `R<n>: <model-short-name>`, for example `R1: Haiku`.
+Name every reviewer `R<n>: <model-short-name>`, for example `R1: DeepSeek`.
 Keep model labels distinguishable. Task ownership belongs in the brief and ledger,
 not the title. Titles never determine session correlation: each brief carries a
 unique opaque `Review-Run-ID` marker.
@@ -258,10 +261,9 @@ Escalation gets the specific issue/range and evidence, not an automatic full rer
 Classify the finding by affected behaviour, then use that category's ordered
 `escalationByCategory` chain, skipping models already called on this revision.
 For example, a documentation issue in a UI/documentation mixture goes to GLM.
-UI uses `escalationByConcern`: `visual` selects Kimi K2.7 Code for screenshots,
-rendered layout and browser presentation; `logic` selects Kimi K3.1 Pro for
-component lifecycle, events, navigation and application behaviour. These are
-alternative branches, not a sequence of two additional reviewers. A security or
+UI uses `escalationByConcern`. Both `visual` and `logic` select Kimi K3.1 Pro high.
+Include screenshot evidence for visual issues and interaction evidence for logic
+issues. Combine related concerns in one escalation on the same revision. A security or
 state concern in UI code uses that higher-risk category's chain.
 If one issue crosses categories, use the highest-risk applicable category's chain
 and include the interaction evidence. Record the category and skipped models.
@@ -270,11 +272,11 @@ also follows [the recovery policy](review-liveness.md#model-replacement); it doe
 not reset this chain, round caps or accounting.
 
 Reserve at most eight percentage points of the shared monthly Go allowance for
-new-specialist trials/escalations (Kimi K2.7 and Qwen Max); it is a ceiling, not a
+new-specialist trials/escalations (Hy4 Flash, Qwen4 Max and Kimi visual reviews); it is a ceiling, not a
 spend target or a separate model budget. Consult the actual Go usage meter before
 such a dispatch and retain the observed headroom in the run ledger. Respect the
 five-hour, weekly and monthly limits, preserving room for routine pairs. Missing
-meter access or exhausted headroom blocks that escalation, never supplies approval.
+meter access or exhausted headroom blocks that dispatch, never supplies approval.
 Do not enable paid Extra Usage or add an OpenRouter fallback as a workaround.
 
 For each returning reviewer, use its last covered SHA as `--previous` and the
@@ -370,8 +372,7 @@ against the subscribed plan and current weighted pool before first Go dispatch;
 retain it for historical rerenders. For an existing ledger, explicitly record a
 verified Go basis with `render --go-monthly-fee-usd 40 --go-monthly-allowance-usd 240 --go-billing-source go-plus`.
 A missing basis or different billing source leaves covered cost unavailable rather
-than zero. A changed plan needs its own verified fee, pool and billing source. The current
-period began 2026-11-05 at 14:26:56 UTC and ends 2026-12-05 at that time.
+than zero. A changed plan needs its own verified fee, pool and billing source.
 Keep old ledgers on their recorded basis; explicit overrides are corrections,
 not a bulk migration of historical reports. [Allowance semantics](https://opencode.ai/v2/docs/console/api/inference#cost)
 and [the shared weighting explanation](https://github.com/anomalyco/opencode/issues/54875)

@@ -162,14 +162,14 @@ class ReviewScopeTests(unittest.TestCase):
                                'documentation': {'files': 0, 'lines': 0, 'band': 'none'}}}
         route = review.route_for(manifest, ['ui', 'security'], True)
         self.assertEqual('security', route['category'])
-        self.assertEqual([['haiku', 'high'], ['minimax', 'high']], route['reviewers'])
+        self.assertEqual([['deepseek', 'high'], ['minimax', 'high']], route['reviewers'])
         self.assertEqual(5, route['roundCap'])
         self.assertIsNone(route['integration'])
         manifest['totals']['code'].update(files=90, lines=4200, band='large')
         large = review.route_for(manifest, ['compatibility'], True)
         self.assertTrue(large['integrationChecks'])
         self.assertIsNone(large['integration'])
-        self.assertEqual([['kimi-code', 'default'], ['qwen', 'medium']], large['escalationByCategory']['compatibility'])
+        self.assertEqual([['qwen', 'high']], large['escalationByCategory']['compatibility'])
 
     def test_mixed_route_survives_incremental_and_batch_scopes(self):
         self.write('src/Component.razor', 'component\n' * 400)
@@ -186,7 +186,7 @@ class ReviewScopeTests(unittest.TestCase):
             self.assertEqual(['docs/guide.md'], [row['path'] for row in result['selected']])
             self.assertTrue(result['route']['mixed'])
             self.assertEqual({'ui', 'documentation'}, set(result['route']['selectedCategories']))
-            self.assertEqual({'minimax', 'haiku'}, {pair[0] for pair in result['route']['reviewers']})
+            self.assertEqual({'minimax', 'deepseek'}, {pair[0] for pair in result['route']['reviewers']})
 
     def test_search_is_bounded_batched_and_ignores_binary_content(self):
         for i in range(201):
@@ -221,14 +221,20 @@ class ReviewRoutingTests(unittest.TestCase):
             values['band'] = review.size_band(kind, **values)
         return {'totals': totals, 'selected': selected}
 
+    def test_documentation_trial_and_escalation_chain(self):
+        for lines in (10, 5000, 25000):
+            route = review.route_for(self.manifest(('guide.md', 'documentation', lines)), ['documentation'], False)
+            self.assertEqual([['deepseek', 'high'], ['hy4', 'high']], route['reviewers'])
+            self.assertEqual([['glm', 'high'], ['minimax', 'high']], route['escalationByCategory']['documentation'])
+
     def test_ui_documentation_mixture_keeps_full_coverage_and_issue_routes(self):
         manifest = self.manifest(('src/Form.razor', 'code', 400), ('docs/forms.md', 'documentation', 800))
         route = review.route_for(manifest, ['ui'], False, ['ui=src', 'documentation=docs'])
         self.assertTrue(route['mixed'])
-        self.assertEqual([['minimax', 'medium'], ['haiku', 'medium']], route['reviewers'])
+        self.assertEqual([['minimax', 'medium'], ['deepseek', 'high']], route['reviewers'])
         self.assertTrue(all(a['coverage'] == 'full' for a in route['reviewerAssignments']))
         self.assertEqual([], route['escalationByCategory']['ui'])
-        self.assertEqual({'visual': [['kimi-code', 'default']], 'logic': [['kimi', 'high']]}, route['escalationByConcern']['ui'])
+        self.assertEqual({'visual': [['kimi', 'high']], 'logic': [['kimi', 'high']]}, route['escalationByConcern']['ui'])
         self.assertEqual([['glm', 'high']], route['escalationByCategory']['documentation'])
         self.assertEqual(2, sum(len(a['paths']) for a in route['areas']))
 
@@ -246,7 +252,7 @@ class ReviewRoutingTests(unittest.TestCase):
             self.assertFalse(route['mixed'])
             self.assertEqual(category, route['category'])
             self.assertEqual(5, route['roundCap'])
-            self.assertEqual({'security': {'haiku', 'minimax'}, 'state': {'deepseek', 'minimax'}}[category],
+            self.assertEqual({'deepseek', 'minimax'},
                              {pair[0] for pair in route['reviewers']})
 
     def test_explicit_area_mapping_prevents_functional_json_becoming_docs(self):
