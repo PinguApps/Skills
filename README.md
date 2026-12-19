@@ -16,30 +16,22 @@ Keep exactly two distinct initial reviewers covering the complete included diff;
 use additional models only for a concrete unresolved concern. No GLM-5.2,
 Google/Gemini model, Sonnet, Step, GPT or free alias has an assignment or fallback.
 
-Names below are abbreviated: DeepSeek is V4.1 Flash, GLM is
-5.3 Flash, MiniMax is M3.1 Flash, Kimi Code is K2.7 Code, Kimi Pro is
-K3.1 Pro and Qwen is 3.8 Max. Go uses its published DeepSeek ID without OpenRouter's
-`1017` suffix; verify the live catalogue rather than assuming identical revisions.
+The review models are DeepSeek V4.1 Flash, GLM 5.3 Flash, Hy4 Flash,
+MiniMax M3.1 Flash, Kimi K3.1 Pro and Qwen4 Max. The same routes apply at every size.
 
-| Category | Scope | Initial reviewers | Conditional escalation sequence |
-| --- | --- | --- | --- |
-| Agent policy/skills/tool permissions | Every size | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
-| Compatibility/APIs/dependencies/builds/CI/deployment | Small/standard code | DeepSeek high + GLM high | GLM high, then Qwen medium |
-| Compatibility/APIs/dependencies/builds/CI/deployment | Large/very large code | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
-| Documentation | Every size | DeepSeek high + GLM high | MiniMax high |
-| General implementation | Small/standard code | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
-| General implementation | Large/very large code | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
-| Security/auth/permissions/secrets | Small/standard code | DeepSeek high + MiniMax high | GLM high, then Qwen medium |
-| Security/auth/permissions/secrets | Large/very large code | DeepSeek high + MiniMax high | GLM high, then Qwen medium |
-| State/persistence/migrations/concurrency/retries | Every size | DeepSeek high + MiniMax high | Kimi Code default, then Kimi Pro high |
-| UI/Blazor/navigation/forms/accessibility | Every size | DeepSeek high + MiniMax medium | Visual: Kimi Code default; logic: Kimi Pro high |
+| Category | Initial reviewers | Conditional escalation sequence |
+| --- | --- | --- |
+| Agent policy/skills/tool permissions | DeepSeek high + GLM high | Qwen high |
+| Compatibility/APIs/dependencies/builds/CI/deployment | DeepSeek high + GLM high | Qwen high |
+| Documentation | DeepSeek high + Hy4 high (trial) | GLM high, then MiniMax high |
+| General implementation | DeepSeek high + GLM high | Qwen high |
+| Security/auth/permissions/secrets | DeepSeek high + MiniMax high | GLM high, then Qwen high |
+| State/persistence/migrations/concurrency/retries | DeepSeek high + MiniMax high | Kimi high |
+| UI/Blazor/navigation/forms/accessibility | DeepSeek high + MiniMax medium | Kimi high for visual or logic issues |
 
-Kimi Code exposes no selectable Go variant: `default` means clear inherited
-options, not disable reasoning or invent a `thinking` variant. The other named
-efforts above are explicit. Catalogue support was checked with OpenCode 2.2.0.
-Kimi Code and Qwen are new specialist assignments: run a small guarded trial before
-their first live escalation, including image handling for Kimi's visual branch.
-Vendor descriptions and token-price comparisons do not prove review quality.
+Hy4 occupies the second documentation slot during the trial. Track its unique
+verified findings, missed issues, completion failures and Go allowance alongside
+DeepSeek. Keep mixed-category selection and the two-reviewer limit unchanged.
 
 Escalations use the finding's affected category and skip models already used on
 that revision. UI visual and logic are alternative branches, not two extra
@@ -65,14 +57,9 @@ Raw cash/list-price/allowance receipts remain unchanged, with audit tables colla
 below totals. Preserve separate estimates and unavailable evidence. Top-up fees and
 tax stay outside review costs; PRInspector parses the same main cost column.
 
-The current access period is 5 November–5 December 2026, renewing at 14:26:56 UTC
-(approximately 15:00 UK time as reported). The authenticated meter verified a $240
-monthly weighted pool, $120 weekly and $48 per five hours; paid Extra Usage is off.
-Receipts identify this plan as `go-plus`. Verify these values again on plan changes.
-
-The earlier hybrid-plan forecast was based on the $10 plan and separate API
-charges. It does not describe the current $40 subscription or all-Go routing.
-Historical reports retain their recorded plan basis and provider model IDs.
+Check the authenticated Go meter for remaining allowance and reset times.
+Verify the billing plan and Extra Usage settings in the console when they change. Historical reports retain their recorded
+plan basis and provider model IDs.
 
 Reserve at most eight additional percentage points of shared monthly Go allowance
 for new-specialist trials/escalations, not eight points per model. Consult actual

@@ -21,53 +21,45 @@
     "glm": {"id": "opencode-go/glm-5.3-flash", "efforts": ["high"]},
     "minimax": {"id": "opencode-go/minimax-m3.1-flash", "efforts": ["medium", "high"]},
     "deepseek": {"id": "opencode-go/deepseek-v4.1-flash", "efforts": ["high"]},
-    "kimi-code": {"id": "opencode-go/kimi-k2.7-code", "efforts": ["default"]},
+    "hy4": {"id": "opencode-go/hy4-flash", "efforts": ["high"]},
     "kimi": {"id": "opencode-go/kimi-k3.1-pro", "efforts": ["high"]},
-    "qwen": {"id": "opencode-go/qwen3.8-max", "efforts": ["medium"], "contextPriceThreshold": 200000}
+    "qwen": {"id": "opencode-go/qwen4-max", "efforts": ["high"]}
   },
   "routes": [
     {
       "category": "security", "lead": "deepseek",
       "reviewers": [["deepseek", "high"], ["minimax", "high"]],
-      "escalation": [["glm", "high"], ["qwen", "medium"]],
-      "variants": [{"codeBands": ["large", "very large"],
-        "reviewers": [["deepseek", "high"], ["minimax", "high"]],
-        "escalation": [["glm", "high"], ["qwen", "medium"]]}]
+      "escalation": [["glm", "high"], ["qwen", "high"]]
     },
     {
       "category": "state", "lead": "deepseek",
       "reviewers": [["deepseek", "high"], ["minimax", "high"]],
-      "escalation": [["kimi-code", "default"], ["kimi", "high"]]
+      "escalation": [["kimi", "high"]]
     },
     {
       "category": "compatibility", "lead": "glm",
       "reviewers": [["deepseek", "high"], ["glm", "high"]],
-      "escalation": [["glm", "high"], ["qwen", "medium"]],
-      "variants": [{"codeBands": ["large", "very large"],
-        "reviewers": [["deepseek", "high"], ["glm", "high"]],
-        "escalation": [["kimi-code", "default"], ["qwen", "medium"]]}]
+      "escalation": [["qwen", "high"]]
     },
     {
       "category": "agent-policy", "lead": "glm",
       "reviewers": [["deepseek", "high"], ["glm", "high"]],
-      "escalation": [["kimi-code", "default"], ["qwen", "medium"]]
+      "escalation": [["qwen", "high"]]
     },
     {
       "category": "ui", "lead": "minimax",
       "reviewers": [["deepseek", "high"], ["minimax", "medium"]],
       "escalation": [],
-      "escalationByConcern": {"visual": [["kimi-code", "default"]], "logic": [["kimi", "high"]]}
+      "escalationByConcern": {"visual": [["kimi", "high"]], "logic": [["kimi", "high"]]}
     },
     {
       "category": "general", "lead": "deepseek",
       "reviewers": [["deepseek", "high"], ["glm", "high"]],
-      "escalation": [["kimi-code", "default"], ["qwen", "medium"]],
-      "variants": [{"codeBands": ["large", "very large"],
-        "reviewers": [["deepseek", "high"], ["glm", "high"]]}]
+      "escalation": [["qwen", "high"]]
     },
     {
       "category": "documentation", "lead": "deepseek",
-      "reviewers": [["deepseek", "high"], ["glm", "high"]],
+      "reviewers": [["deepseek", "high"], ["hy4", "high"]],
       "escalation": [["glm", "high"], ["minimax", "high"]]
     }
   ]

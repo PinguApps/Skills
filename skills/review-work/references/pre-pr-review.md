@@ -139,13 +139,18 @@ accepting coverage. A failed guard or unavailable plugin is an operational block
 
 Discover T3 capabilities once before first delegation. Use `delegate_task`, role
 `review`, shared isolation (the parent worktree), with OpenCode as the runner and
-the exact policy model. Every accepted model uses `opencode-go/...`. For a named effort, set
-`target.options.variant` explicitly. Kimi K2.7 has no Go variant:
-record `default` and pass `target.options: {}` to clear inherited options rather
-than sending an unsupported `thinking` setting. Qwen uses `medium`; other named
-efforts remain as recorded by the policy. Verify the live catalogue's IDs,
+the exact policy model. Every accepted model uses `opencode-go/...`. Set
+`target.options.variant` to the exact recorded effort. Verify the live catalogue's IDs,
 variants, tools and image capabilities before dispatch; new specialists need a
 small guarded trial before promotion. A trial is calibration, not source approval.
+
+During the Hy4 Flash high trial, use its normal documentation slot alongside
+DeepSeek. For mixed changes, follow the helper's selected leads. In the review
+ledger, compare verified findings unique to each reviewer, misses identified by
+the other reviewer, completion failures and reported Go allowance. Retain the
+trial designation until the user decides whether to keep it. If Hy4 fails,
+follow the normal recovery rules starting with GLM for documentation.
+
 Use only the policy allowlist: GLM-5.2, Google/Gemini models, Sonnet, Step, GPT and
 free aliases have no assignment, including fallbacks or auxiliary calls.
 Neither provider may silently replace the assigned model or endpoint.
@@ -257,10 +262,9 @@ Escalation gets the specific issue/range and evidence, not an automatic full rer
 Classify the finding by affected behaviour, then use that category's ordered
 `escalationByCategory` chain, skipping models already called on this revision.
 For example, a documentation issue in a UI/documentation mixture goes to GLM.
-UI uses `escalationByConcern`: `visual` selects Kimi K2.7 Code for screenshots,
-rendered layout and browser presentation; `logic` selects Kimi K3.1 Pro for
-component lifecycle, events, navigation and application behaviour. These are
-alternative branches, not a sequence of two additional reviewers. A security or
+UI uses `escalationByConcern`. Both `visual` and `logic` select Kimi K3.1 Pro high.
+Include screenshot evidence for visual issues and interaction evidence for logic
+issues. Combine related concerns in one escalation on the same revision. A security or
 state concern in UI code uses that higher-risk category's chain.
 If one issue crosses categories, use the highest-risk applicable category's chain
 and include the interaction evidence. Record the category and skipped models.
@@ -269,11 +273,11 @@ also follows [the recovery policy](review-liveness.md#model-replacement); it doe
 not reset this chain, round caps or accounting.
 
 Reserve at most eight percentage points of the shared monthly Go allowance for
-new-specialist trials/escalations (Kimi K2.7 and Qwen Max); it is a ceiling, not a
+new-specialist trials/escalations (Hy4 Flash, Qwen4 Max and Kimi visual reviews); it is a ceiling, not a
 spend target or a separate model budget. Consult the actual Go usage meter before
 such a dispatch and retain the observed headroom in the run ledger. Respect the
 five-hour, weekly and monthly limits, preserving room for routine pairs. Missing
-meter access or exhausted headroom blocks that escalation, never supplies approval.
+meter access or exhausted headroom blocks that dispatch, never supplies approval.
 Do not enable paid Extra Usage or add an OpenRouter fallback as a workaround.
 
 For each returning reviewer, use its last covered SHA as `--previous` and the
@@ -369,8 +373,7 @@ against the subscribed plan and current weighted pool before first Go dispatch;
 retain it for historical rerenders. For an existing ledger, explicitly record a
 verified Go basis with `render --go-monthly-fee-usd 40 --go-monthly-allowance-usd 240 --go-billing-source go-plus`.
 A missing basis or different billing source leaves covered cost unavailable rather
-than zero. A changed plan needs its own verified fee, pool and billing source. The current
-period began 2026-11-05 at 14:26:56 UTC and ends 2026-12-05 at that time.
+than zero. A changed plan needs its own verified fee, pool and billing source.
 Keep old ledgers on their recorded basis; explicit overrides are corrections,
 not a bulk migration of historical reports. [Allowance semantics](https://opencode.ai/v2/docs/console/api/inference#cost)
 and [the shared weighting explanation](https://github.com/anomalyco/opencode/issues/54875)

@@ -98,8 +98,7 @@ to resolve, never silently accept costly requests. The runtime examines selected
 models' current catalogue context-price tiers across both providers. For the first increase, it lowers
 the effective input limit to the policy's 70% of that tier boundary using a temporary location
 model transform for all accepted models, including later escalation assignments.
-The policy also supplies Qwen's documented 200,000-token price threshold when the
-Go catalogue omits that tier. Flat-price models retain their full input window. Nothing is
+Flat-price models retain their full input window. Nothing is
 written to global configuration, and unloading the runtime removes the transform.
 
 A 100,000-token price tier would set a 70,000-token effective input limit.

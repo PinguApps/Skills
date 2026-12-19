@@ -58,7 +58,7 @@ class RuntimePreparationTests(unittest.TestCase):
         self.assertNotEqual(first['runtimeDigest'], second['runtimeDigest'])
         self.assertNotEqual(first_loader, loader.read_bytes())
         self.assertEqual({'one', 'two'}, {r['id'] for r in second['runs']})
-        self.assertIn('opencode-go/qwen3.8-max', second['models'])
+        self.assertIn('opencode-go/qwen4-max', second['models'])
         self.assertNotIn('openrouter/anthropic/claude-sonnet-5.5', second['models'])
         self.assertIn('G01', second['runs'][0]['reviewContract'])
         self.assertTrue(loader.is_relative_to(self.repo))
