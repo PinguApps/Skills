@@ -24,8 +24,9 @@ owns lifecycle stopping decisions. A required host yield preserves pending work.
    the handoff; they do not mean approval. Check required-check/protection policy
    separately as part of the normal merge audit.
 3. Reclassify **every** pending condition from that fresh evidence, including new
-   feedback. Discard earlier `running` verdicts, even those from a worker. Apply
-   [Copilot's contract](copilot.md): trusted, correctly associated quota exhaustion
+   feedback. Discard earlier `running` verdicts, even those from a worker. Skip absent Copilot
+   reviews. For existing Copilot activity, apply [its contract](copilot.md).
+   Trusted, correctly associated quota exhaustion
    ends its wait, including a submitted `COMMENTED` review containing the observed
    insufficient-quota message. Record quota-pass without claiming a source review.
    Issue-comment/check quota needs verified current-head association; words alone

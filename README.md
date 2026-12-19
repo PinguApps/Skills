@@ -145,9 +145,11 @@ The skill:
 - Uses the current conversation and repository-native context to judge feedback.
 - Actions unresolved review comments without duplicating an agent response that is
   awaiting reviewer follow-up.
+- Proceeds without Copilot by default. Only request a review from Copilot when
+  the user explicitly asks. An absent review never triggers a wait.
 - Preserves human-owned threads, verifies submitted replies, and can settle
   Copilot threads immediately after a submitted fix or evidence-backed explanation.
-  Copilot review is one-time; no reply or re-review is expected.
+  If Copilot reviews, expect no reply or re-review.
 - Treats an explicit Copilot quota response as review completion; it does not
   pretend the code was reviewed or erase earlier findings.
 - Shares a [watch handoff](skills/finish-pr/references/watch-handoff.md) with

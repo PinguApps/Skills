@@ -1,6 +1,6 @@
 interface:
   display_name: "Finish PR"
   short_description: "Finish PR feedback and CI, then permitted merge"
-  default_prompt: "Use $finish-pr to fix conflicts, CI and incoming feedback, handle Copilot quota and eligible thread settlement, then merge when all gates pass unless a human-review or manual handoff was requested."
+  default_prompt: "Use $finish-pr to fix conflicts, CI and incoming feedback, then merge when all gates pass unless a human-review or manual handoff was requested."
 policy:
   allow_implicit_invocation: false

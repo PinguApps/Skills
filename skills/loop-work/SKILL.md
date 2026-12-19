@@ -19,11 +19,9 @@ A matching plain-English request alone does not invoke this skill.
 > merge targets with local or draft handoffs. Keep that worktree and its changes,
 > exclude handed-off tickets from redispatch and leave merge-dependent work pending.
 
-For any authorized PR feedback response, follow the shared
-[Copilot policy](../finish-pr/references/copilot.md): submit the fix or an
-evidence-backed explanation of why it cannot or should not be fixed, then resolve
-the Copilot thread ourselves immediately. Treat its review as one-time; expect
-no reply or re-review of our changes. This adds no GitHub write authority.
+Copilot review is optional. Request it only on explicit user instruction.
+If Copilot participates, follow the [Copilot policy](../finish-pr/references/copilot.md)
+within existing GitHub write permissions.
 
 Coordinate ticket delivery through T3 app-owned subagents: level 1 is this coordinator, level 2 is an isolated implementation worker, and level 3 is that worker's review-work reviewers. Use `delegate_task` for workers and reviewers so the hierarchy is visible inside the coordinator's thread. Select independently actionable work, verify worker-owned merges, then reassess the backlog against the updated repository. Workers own merging through `finish-pr`; the coordinator never submits merges.
 
@@ -106,7 +104,7 @@ For a `MERGED` result, independently re-fetch and verify:
 - The issue still belongs to the selected scope and its requirements match the delivered work; the PR links the exact issue through the configured integration and its saved title follows [create-pr's Linear ticket title-prefix rule](../create-pr/SKILL.md).
 - The PR targets the intended repository/default branch and has the expected owned head, complete acceptance coverage, and recorded verification evidence.
 - The worker supplied its `finish-pr` current-head audit, merge method, final head and merged commit; GitHub reports `MERGED` into the intended base. Queue admission is not a merge.
-- The pre-PR coverage receipt and per-round usage are in the PR; CI, feedback, quota exemptions and any narrowly permitted Copilot thread settlements are documented. Never require retired PR Agent approval.
+- The pre-PR coverage receipt and per-round usage are in the PR; CI, feedback and any applicable Copilot exemptions or thread settlements are documented. Never require retired PR Agent approval.
 - No live reviewer or queued repair remains. Register the PR in the coordinator thread as well as the worker thread when host linking is available; remove the coordinator's completed PR watch.
 
 Return stale or incomplete PRs to their worker; never merge them from the coordinator. Workers fetch the latest base and obey `finish-pr`'s protected expected-head merge gate. Serialize overlapping work and use repository merge queues where required. A `READY` report is valid only for a propagated manual hold and means open, verified, unmerged work; do not count it as completed or ask a worker to override the hold. An unexplained ready-but-unmerged handoff needs worker follow-up. After a verified merge, reassess remaining work against the new base.

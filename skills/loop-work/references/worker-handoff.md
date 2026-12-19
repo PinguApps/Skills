@@ -60,10 +60,9 @@ Ownership and integration:
   and runtime-check handoff so reviewers can run safe checks themselves.
   No delegated post-PR reviews.
 - Merge only through finish-pr's current-head gate and when policy permits.
-  Follow its [Copilot policy](../../finish-pr/references/copilot.md): after a
-  submitted fix/explanation response, resolve the Copilot thread ourselves
-  immediately; expect no reply or re-review. Handle quota under that skill and
-  never resolve human-owned threads to force a merge.
+  Proceed without requesting or waiting for Copilot by default. If Copilot
+  participates, follow the [Copilot policy](../../finish-pr/references/copilot.md).
+  Leave human-owned threads to their reviewers.
 - Link each created/taken-over/pushed PR as the next tool call. As a delegated
   child, never call watch_pull_request. When checks/reviews/queue prevent immediate
   completion, return WAITING with exact PR/head and pending condition. The parent
