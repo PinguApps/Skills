@@ -204,8 +204,8 @@ Immediately before merge/handoff, re-fetch PR/base/head and verify:
   after relevant base integration; another worker's merge is not evidence for this PR.
 - Applicable required checks pass; other applicable failures/pending work are
   resolved. Respect legitimate skipped checks and repository protection semantics.
-- All started reviews have completed. For an actual Copilot request,
-  quota-pass also ends the wait. A completed one-time Copilot review remains
+- All started reviews have completed. A verified quota-pass ends the Copilot
+  wait however the review started. A completed one-time Copilot review remains
   complete after fixes; it is not current-head approval. An addressed Copilot
   changes-requested verdict is settled under its contract without a new verdict;
   any remaining GitHub protection requirement is a precise human-owned blocker.
