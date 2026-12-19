@@ -15,12 +15,6 @@ A matching plain-English request alone does not invoke this skill.
 > worktrees), apply the following exceptions. Require separate
 > explicit user instructions to commit, push or open a PR. Draft only. Never merge.
 
-For any authorized PR feedback response, follow the shared
-[Copilot policy](../finish-pr/references/copilot.md): submit the fix or an
-evidence-backed explanation of why it cannot or should not be fixed, then resolve
-the Copilot thread ourselves immediately. Treat its review as one-time; expect
-no reply or re-review of our changes. This adds no GitHub write authority.
-
 Apply the separately installed `to-spec` skill to the settled conversation, with repository Markdown as the deliverable. This is a wrapper: the upstream skill remains the source of its synthesis process and spec template.
 
 ## Load the external skill

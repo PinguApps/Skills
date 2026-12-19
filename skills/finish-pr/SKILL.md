@@ -1,6 +1,6 @@
 ---
 name: finish-pr
-description: Complete the current PR through conflicts, CI and all incoming review feedback, then merge when green unless human review or a manual handoff was requested. Includes explicit Copilot quota handling and evidence-based settlement of addressed Copilot threads.
+description: Complete the current PR through conflicts, CI and all incoming review feedback, then merge when green unless human review or a manual handoff was requested.
 disable-model-invocation: true
 ---
 
@@ -132,10 +132,14 @@ published, directly and serially, with SHA and actual verification. Use the bund
 reply is submitted rather than trapped in a pending review. Keep every created
 reply ID in the ledger; inspect PR-level feedback again after the batch.
 
-## 4. Copilot completion, quota and thread settlement
+## 4. Handle Copilot only when present
 
-Read [the Copilot contract](references/copilot.md) before deciding completion or
-settling a thread. These cases are deliberately distinct:
+Expect no Copilot review. Request one only on explicit user instruction.
+When the helper reports `absent` and there is no other Copilot activity,
+continue to step 5 immediately. No review, quota message or watch is needed.
+
+For an existing request, review or feedback, follow the
+[Copilot contract](references/copilot.md).
 
 - A trusted Copilot message explicitly saying it could not review because of
   quota exhaustion is **quota-pass**: that review is not coming and does not block
@@ -180,8 +184,7 @@ with a concrete evidence-backed repair plan. Reconcile closure or unexpected hea
 For a genuine blocker or exhausted bounds, apply the continuation contract: retain
 the cap and evidence, identify the required external decision/change, and finish
 independent authorized work before handoff. Limits do not supply
-approval. Do not wait for an optional reviewer that never started, including
-Copilot when quota was explicitly exhausted. Human holds produce a ready handoff,
+approval. Skip optional reviewers with no activity. Human holds produce a ready handoff,
 not an indefinite wait or an automatic merge.
 When an essential human response is missing, report that precise blocker. Under
 `automatic`, proceed to the final audit when the only remaining review request
@@ -201,8 +204,8 @@ Immediately before merge/handoff, re-fetch PR/base/head and verify:
   after relevant base integration; another worker's merge is not evidence for this PR.
 - Applicable required checks pass; other applicable failures/pending work are
   resolved. Respect legitimate skipped checks and repository protection semantics.
-- All started reviews have completed, with explicit Copilot quota-pass accepted
-  for its completion requirement. A completed one-time Copilot review remains
+- All started reviews have completed. A verified quota-pass ends the Copilot
+  wait however the review started. A completed one-time Copilot review remains
   complete after fixes; it is not current-head approval. An addressed Copilot
   changes-requested verdict is settled under its contract without a new verdict;
   any remaining GitHub protection requirement is a precise human-owned blocker.
@@ -236,5 +239,5 @@ Then verify the target and merge SHA.
 Refresh the [observed proof](../review-work/references/proof.md), review context and manual-test handoff when fixes changed them,
 preserving template/user content and the pre-PR accounting history. Report the PR,
 merged SHA or manual hold, current-head CI/review outcome, fixes and verification,
-Copilot quota/settlement evidence, and blockers. Settle owned idle review children
+any applicable Copilot evidence, and blockers. Settle owned idle review children
 after their results are retained. The top-level owner cleans up its watcher on handoff.

@@ -1,6 +1,9 @@
 # Copilot review completion and settlement
 
-Treat Copilot review as a one-time review. Once we have fixed a finding or
+Copilot is optional. Request a review only if the user explicitly asks.
+With no request, review or feedback, continue without waiting or subscribing.
+
+Treat any Copilot review as a one-time review. Once we have fixed a finding or
 explained why we cannot or should not fix it, submit our response and resolve
 the Copilot thread ourselves immediately. Assume Copilot will not reply,
 re-review or check our changes. Do not request a follow-up or wait for one that

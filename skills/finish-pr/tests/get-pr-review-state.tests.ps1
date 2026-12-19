@@ -4,6 +4,8 @@ function Assert-True($Condition, $Message) { if (-not $Condition) { throw $Messa
 function New-Review($Body, $State = 'COMMENTED', $Sha = 'head', $Time = '2026-10-27T12:00:00Z') {
     return [pscustomobject]@{ user = @{login = 'copilot-pull-request-reviewer[bot]'}; body = $Body; state = $State; commit_id = $Sha; submitted_at = $Time }
 }
+$absent = Get-CopilotReviewState @() 'head'
+Assert-True ($absent.state -eq 'absent' -and -not $absent.clean) 'No Copilot activity means no wait and no approval.'
 $quotaText = 'Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota.'
 $quota = Get-CopilotReviewState @((New-Review $quotaText)) 'head'
 Assert-True ($quota.state -eq 'quota-pass') 'Real Copilot quota exhaustion must satisfy its completion gate.'
