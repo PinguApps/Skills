@@ -110,11 +110,11 @@ The skill:
 ### [create-pr](skills/create-pr/)
 
 Creates a GitHub PR using the repository's template, including inherited templates,
-or the standard categorisation and summary fallback.
+or the standard release classification fallback.
 
 The skill:
 
-- Selects one change category and one release level in the standard checkbox block.
+- Selects one or more applicable categories and exactly one version bump in the standard checkbox block.
 - Preserves template structure and appends additional verification or review sections.
 - Starts the PR title with the IDs of Linear tickets that informed the task and
   are fully completed by the PR.

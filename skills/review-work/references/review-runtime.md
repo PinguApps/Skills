@@ -82,8 +82,8 @@ The frozen policy allowlist binds every assignment to Go. Qwen uses
 Go's Anthropic Messages API; other assignments use Go's chat endpoint.
 The HTTP guard checks HTTPS origin, path and wire model, rejects provider fallback
 and hosting pins, and supplies Go's stable `x-opencode-session` plus an identifying
-user agent. It does not log request headers or enable Extra Usage. Go default
-variants are recorded explicitly as `default`, while the native variant is absent.
+user agent. It does not log request headers or enable Extra Usage. Pass the recorded effort
+(`high` or `medium`) explicitly as `target.options.variant`.
 Chat and Anthropic SSE receipts are captured without changing response bytes.
 Each physical request is correlated by its exact native Request object, including
 overlapping summaries and retries. Unknown request kinds and auxiliary models

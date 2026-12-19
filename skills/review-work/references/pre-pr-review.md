@@ -89,7 +89,7 @@ Code bands require both limits: small 500 lines/10 files, standard 4,000/60,
 large 10,000/120, very large above either large limit. Documentation uses small
 2,000/30, standard 20,000/150, then large. Count additions plus deletions after
 exclusions. Never add documentation volume to code thresholds. Batch large scopes
-by coherent areas. Only the policy's explicit size variants change the pair. Keep generated or
+by coherent areas. The current policy uses the same pair at every size. Keep generated or
 vendored text counted, but review provenance and real consumer compatibility when
 those are its meaningful risks. No meaningful source is excluded merely for size.
 
@@ -118,8 +118,7 @@ other assigned model so two distinct reviewers remain.
 
 Any security or state checklist retains its full highest-priority protected pair,
 regardless of documentation/UI volume. Both still cover other categories. Without
-two substantial areas, use the primary category's complete pair. Variants use the
-selected area's volume when mixed and the complete task volume otherwise.
+two substantial areas, use the primary category's complete pair.
 Routing uses the full task range even for batches and incremental fix scopes;
 a small recheck must not erase original responsibilities. Record area mappings,
 shares, selected leads and exceptions in the receipt.
