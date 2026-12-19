@@ -15,7 +15,7 @@ class UsageTests(unittest.TestCase):
         original = {'id': 'stalled', 'marker': 'Review-Run-ID: stalled', 'head': 'head',
                     'round': 1, 'status': 'failed', 'model': usage.POLICY['models']['glm']['id']}
         ledger = {'runs': [original], 'route': {'category': 'agent-policy',
-                  'reviewers': [['haiku', 'high'], ['glm', 'high']],
+                  'reviewers': [['deepseek', 'high'], ['glm', 'high']],
                   'escalationByCategory': {'agent-policy': [['kimi-code', 'default'], ['qwen', 'medium']]}}}
         run = {'id': 'replacement', 'marker': 'Review-Run-ID: replacement', 'head': 'head', 'round': 1,
                'model': usage.POLICY['models']['kimi-code']['id'], 'effort': 'default', 'replacementOf': 'stalled',
@@ -242,7 +242,7 @@ class UsageTests(unittest.TestCase):
 
     def test_plus_allocation_and_explicit_source_override_preserve_historical_basis(self):
         basis = {'monthlyFeeUSD': '40', 'monthlyAllowanceUSD': '240', 'billingSource': 'go-plus'}
-        common = {'round': 1, 'model': 'opencode-go/claude-haiku-5-5', 'effort': 'high',
+        common = {'round': 1, 'model': 'opencode-go/minimax-m3.1-flash', 'effort': 'high',
                   'verdict': 'APPROVE', 'from': 'base', 'head': 'head'}
         counts = {'input': 100, 'cacheRead': 0, 'cacheWrite': 0, 'output': 10, 'costUSD': '0', 'source': 'provider', 'billed': True}
         run = {**common, 'usage': {**counts, 'goUsage': {'listCostUSD': '.6', 'allowanceUSD': '2.4', 'billingSources': ['go-plus']}}}
@@ -335,7 +335,7 @@ class UsageTests(unittest.TestCase):
             self.assertNotIn('$0.000000', empty_text)
 
     def test_default_effort_and_ui_concern_assignments_are_validated(self):
-        ledger = {'runs': [], 'route': {'reviewers': [['haiku', 'high']],
+        ledger = {'runs': [], 'route': {'reviewers': [['minimax', 'high']],
             'escalationByConcern': {'ui': {'visual': [['kimi-code', 'default']], 'logic': [['kimi', 'high']]}}}}
         run = {'id': 'one', 'marker': 'Review-Run-ID: visual', 'model': 'opencode-go/kimi-k2.7-code', 'effort': 'default'}
         usage.validate_assignment(ledger, run)
@@ -346,8 +346,8 @@ class UsageTests(unittest.TestCase):
             usage.validate_assignment(ledger, {**run, 'model': 'opencode-go/gemini-4-argon'})
 
     def test_route_assignment_and_fresh_marker_are_enforced(self):
-        ledger = {'runs': [], 'route': {'reviewers': [['haiku', 'high']], 'escalationByCategory': {'general': [['sonnet', 'high']]}}}
-        run = {'id': 'one', 'marker': 'Review-Run-ID: unique', 'model': 'opencode-go/claude-haiku-5-5', 'effort': 'high'}
+        ledger = {'runs': [], 'route': {'reviewers': [['minimax', 'high']], 'escalationByCategory': {'general': [['sonnet', 'high']]}}}
+        run = {'id': 'one', 'marker': 'Review-Run-ID: unique', 'model': 'opencode-go/minimax-m3.1-flash', 'effort': 'high'}
         usage.validate_assignment(ledger, run)
         with self.assertRaisesRegex(ValueError, 'complete Review-Run-ID'):
             usage.validate_assignment(ledger, {**run, 'marker': 'unique'})
@@ -356,7 +356,7 @@ class UsageTests(unittest.TestCase):
         ledger['runs'].append(run)
         with self.assertRaisesRegex(ValueError, 'fresh marker'):
             usage.validate_assignment(ledger, {**run, 'id': 'two'})
-        ledger['benchmarkAuthorization'] = {'reason': 'User requested a medium comparison', 'assignments': [['haiku', 'medium']]}
+        ledger['benchmarkAuthorization'] = {'reason': 'User requested a medium comparison', 'assignments': [['minimax', 'medium']]}
         usage.validate_assignment(ledger, {**run, 'effort': 'medium'})
 
     def test_billed_and_estimated_subtotals_never_become_a_mixed_total(self):

@@ -8,31 +8,29 @@ pre-PR model reviews and accounting; delivery skills call the same process.
 PRs keep proof separate from manual tests, with collapsed round details and
 visible per-model totals. Standalone review stops before push/PR/merge.
 
-## Review model decision — 2026-11-05
+## Review model decision — 2026-12-19
 
-Use OpenCode through T3 for every review. **Every accepted reviewer uses OpenCode Go,
-including Haiku.** The executable source of truth is
+Use OpenCode through T3 for every review. **Every accepted reviewer uses OpenCode Go.** The executable source of truth is
 [review-policy.json](skills/review-work/references/review-policy.json).
 Keep exactly two distinct initial reviewers covering the complete included diff;
 use additional models only for a concrete unresolved concern. No GLM-5.2,
 Google/Gemini model, Sonnet, Step, GPT or free alias has an assignment or fallback.
 
 Names below are abbreviated: DeepSeek is V4.1 Flash, GLM is
-5.3 Flash, MiniMax is M3.1 Flash, Haiku is 5.5, Kimi Code is K2.7 Code, Kimi Pro is
+5.3 Flash, MiniMax is M3.1 Flash, Kimi Code is K2.7 Code, Kimi Pro is
 K3.1 Pro and Qwen is 3.8 Max. Go uses its published DeepSeek ID without OpenRouter's
 `1017` suffix; verify the live catalogue rather than assuming identical revisions.
 
 | Category | Scope | Initial reviewers | Conditional escalation sequence |
 | --- | --- | --- | --- |
-| Agent policy/skills/tool permissions | Every size | Haiku high + GLM high | Kimi Code default, then Qwen medium |
+| Agent policy/skills/tool permissions | Every size | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
 | Compatibility/APIs/dependencies/builds/CI/deployment | Small/standard code | DeepSeek high + GLM high | GLM high, then Qwen medium |
 | Compatibility/APIs/dependencies/builds/CI/deployment | Large/very large code | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
-| Documentation | Small/standard | DeepSeek high + Haiku medium | GLM high, then MiniMax high |
-| Documentation | Large | Haiku medium + GLM high | MiniMax high |
+| Documentation | Every size | DeepSeek high + GLM high | MiniMax high |
 | General implementation | Small/standard code | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
 | General implementation | Large/very large code | DeepSeek high + GLM high | Kimi Code default, then Qwen medium |
-| Security/auth/permissions/secrets | Small/standard code | Haiku high + MiniMax high | GLM high, then Qwen medium |
-| Security/auth/permissions/secrets | Large/very large code | Haiku high + MiniMax high | GLM high, then Qwen medium |
+| Security/auth/permissions/secrets | Small/standard code | DeepSeek high + MiniMax high | GLM high, then Qwen medium |
+| Security/auth/permissions/secrets | Large/very large code | DeepSeek high + MiniMax high | GLM high, then Qwen medium |
 | State/persistence/migrations/concurrency/retries | Every size | DeepSeek high + MiniMax high | Kimi Code default, then Kimi Pro high |
 | UI/Blazor/navigation/forms/accessibility | Every size | DeepSeek high + MiniMax medium | Visual: Kimi Code default; logic: Kimi Pro high |
 
@@ -49,8 +47,8 @@ reviewers. Cross-boundary contracts receive integration checks from the same
 initial pair and use the relevant category's escalation chain. Existing separate
 code/documentation size bands, area-weighted mixtures, protected security/state
 pairs, incremental coverage and three/five-round caps remain in force. Category
-leads remain Haiku for security/documentation, DeepSeek for state/general, GLM
-for compatibility, GLM for agent policy and MiniMax for UI.
+leads are DeepSeek for security, documentation, state and general work, GLM
+for compatibility and agent policy, and MiniMax for UI.
 
 ### Usage and reporting
 
@@ -72,7 +70,7 @@ The current access period is 5 November–5 December 2026, renewing at 14:26:56 
 monthly weighted pool, $120 weekly and $48 per five hours; paid Extra Usage is off.
 Receipts identify this plan as `go-plus`. Verify these values again on plan changes.
 
-The earlier hybrid-plan forecast was based on the $10 plan and separate Haiku API
+The earlier hybrid-plan forecast was based on the $10 plan and separate API
 charges. It does not describe the current $40 subscription or all-Go routing.
 Historical reports retain their recorded plan basis and provider model IDs.
 

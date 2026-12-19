@@ -162,7 +162,7 @@ class ReviewScopeTests(unittest.TestCase):
                                'documentation': {'files': 0, 'lines': 0, 'band': 'none'}}}
         route = review.route_for(manifest, ['ui', 'security'], True)
         self.assertEqual('security', route['category'])
-        self.assertEqual([['haiku', 'high'], ['minimax', 'high']], route['reviewers'])
+        self.assertEqual([['deepseek', 'high'], ['minimax', 'high']], route['reviewers'])
         self.assertEqual(5, route['roundCap'])
         self.assertIsNone(route['integration'])
         manifest['totals']['code'].update(files=90, lines=4200, band='large')
@@ -186,7 +186,7 @@ class ReviewScopeTests(unittest.TestCase):
             self.assertEqual(['docs/guide.md'], [row['path'] for row in result['selected']])
             self.assertTrue(result['route']['mixed'])
             self.assertEqual({'ui', 'documentation'}, set(result['route']['selectedCategories']))
-            self.assertEqual({'minimax', 'haiku'}, {pair[0] for pair in result['route']['reviewers']})
+            self.assertEqual({'minimax', 'deepseek'}, {pair[0] for pair in result['route']['reviewers']})
 
     def test_search_is_bounded_batched_and_ignores_binary_content(self):
         for i in range(201):
@@ -225,7 +225,7 @@ class ReviewRoutingTests(unittest.TestCase):
         manifest = self.manifest(('src/Form.razor', 'code', 400), ('docs/forms.md', 'documentation', 800))
         route = review.route_for(manifest, ['ui'], False, ['ui=src', 'documentation=docs'])
         self.assertTrue(route['mixed'])
-        self.assertEqual([['minimax', 'medium'], ['haiku', 'medium']], route['reviewers'])
+        self.assertEqual([['minimax', 'medium'], ['deepseek', 'high']], route['reviewers'])
         self.assertTrue(all(a['coverage'] == 'full' for a in route['reviewerAssignments']))
         self.assertEqual([], route['escalationByCategory']['ui'])
         self.assertEqual({'visual': [['kimi-code', 'default']], 'logic': [['kimi', 'high']]}, route['escalationByConcern']['ui'])
@@ -246,7 +246,7 @@ class ReviewRoutingTests(unittest.TestCase):
             self.assertFalse(route['mixed'])
             self.assertEqual(category, route['category'])
             self.assertEqual(5, route['roundCap'])
-            self.assertEqual({'security': {'haiku', 'minimax'}, 'state': {'deepseek', 'minimax'}}[category],
+            self.assertEqual({'deepseek', 'minimax'},
                              {pair[0] for pair in route['reviewers']})
 
     def test_explicit_area_mapping_prevents_functional_json_becoming_docs(self):

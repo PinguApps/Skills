@@ -78,7 +78,7 @@ numeric usage, model/effort, request kind, session ID and completion metadata in
 `<run-id>.transport.jsonl`. It never saves request headers, keys or response prose.
 Title generation uses the assigned title without an inference call. Other charged
 flows must use the assigned model/variant; an unexpected auxiliary model blocks.
-The frozen policy allowlist binds every assignment to Go. Haiku and Qwen use
+The frozen policy allowlist binds every assignment to Go. Qwen uses
 Go's Anthropic Messages API; other assignments use Go's chat endpoint.
 The HTTP guard checks HTTPS origin, path and wire model, rejects provider fallback
 and hosting pins, and supplies Go's stable `x-opencode-session` plus an identifying
@@ -102,7 +102,7 @@ The policy also supplies Qwen's documented 200,000-token price threshold when th
 Go catalogue omits that tier. Flat-price models retain their full input window. Nothing is
 written to global configuration, and unloading the runtime removes the transform.
 
-For Haiku's 100,000-token tier, this sets a 70,000-token effective input limit.
+A 100,000-token price tier would set a 70,000-token effective input limit.
 OpenCode's default 16,000-token reserve starts its own automatic summary near
 54,000 estimated tokens. Tier-priced requests also cap output at 8,192 tokens,
 including reasoning, through native `context`/`compaction` generation options, and verify the cap in

@@ -1,5 +1,5 @@
 {
-  "decisionDate": "2026-11-05",
+  "decisionDate": "2026-12-19",
   "goCostAllocation": {"monthlyFeeUSD": "40", "monthlyAllowanceUSD": "240", "billingSource": "go-plus", "verifiedOn": "2026-11-05"},
   "documentationExtensions": [".md", ".markdown", ".mdown", ".mkd", ".json", ".jsonc", ".json5"],
   "bands": {
@@ -18,7 +18,6 @@
     "fileWeight": 20
   },
   "models": {
-    "haiku": {"id": "opencode-go/claude-haiku-5-5", "efforts": ["medium", "high"]},
     "glm": {"id": "opencode-go/glm-5.3-flash", "efforts": ["high"]},
     "minimax": {"id": "opencode-go/minimax-m3.1-flash", "efforts": ["medium", "high"]},
     "deepseek": {"id": "opencode-go/deepseek-v4.1-flash", "efforts": ["high"]},
@@ -28,11 +27,11 @@
   },
   "routes": [
     {
-      "category": "security", "lead": "haiku",
-      "reviewers": [["haiku", "high"], ["minimax", "high"]],
+      "category": "security", "lead": "deepseek",
+      "reviewers": [["deepseek", "high"], ["minimax", "high"]],
       "escalation": [["glm", "high"], ["qwen", "medium"]],
       "variants": [{"codeBands": ["large", "very large"],
-        "reviewers": [["haiku", "high"], ["minimax", "high"]],
+        "reviewers": [["deepseek", "high"], ["minimax", "high"]],
         "escalation": [["glm", "high"], ["qwen", "medium"]]}]
     },
     {
@@ -50,7 +49,7 @@
     },
     {
       "category": "agent-policy", "lead": "glm",
-      "reviewers": [["haiku", "high"], ["glm", "high"]],
+      "reviewers": [["deepseek", "high"], ["glm", "high"]],
       "escalation": [["kimi-code", "default"], ["qwen", "medium"]]
     },
     {
@@ -67,11 +66,9 @@
         "reviewers": [["deepseek", "high"], ["glm", "high"]]}]
     },
     {
-      "category": "documentation", "lead": "haiku",
-      "reviewers": [["deepseek", "high"], ["haiku", "medium"]],
-      "escalation": [["glm", "high"], ["minimax", "high"]],
-      "variants": [{"documentationBands": ["large"],
-        "reviewers": [["haiku", "medium"], ["glm", "high"]]}]
+      "category": "documentation", "lead": "deepseek",
+      "reviewers": [["deepseek", "high"], ["glm", "high"]],
+      "escalation": [["glm", "high"], ["minimax", "high"]]
     }
   ]
 }

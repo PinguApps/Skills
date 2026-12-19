@@ -104,7 +104,7 @@ automatic reviewer. Pure documentation growth does not trigger it.
 Exactly two distinct models initially review all included content. For a mixture,
 each leads one selected category while both remain responsible for the complete
 diff, all checklists and interactions. A UI/documentation mixture therefore uses
-MiniMax medium and Haiku medium, not four reviewers or two disjoint partial reviews.
+MiniMax medium and DeepSeek high, not four reviewers or two disjoint partial reviews.
 
 The helper requires explicit area mappings to prove a mixture. Each selected area
 must represent at least 20% of review work and contain at least 100 changed code
@@ -139,8 +139,7 @@ accepting coverage. A failed guard or unavailable plugin is an operational block
 
 Discover T3 capabilities once before first delegation. Use `delegate_task`, role
 `review`, shared isolation (the parent worktree), with OpenCode as the runner and
-the exact policy model. Every accepted model uses `opencode-go/...`, including
-Haiku as `opencode-go/claude-haiku-5-5`. For a named effort, set
+the exact policy model. Every accepted model uses `opencode-go/...`. For a named effort, set
 `target.options.variant` explicitly. Kimi K2.7 has no Go variant:
 record `default` and pass `target.options: {}` to clear inherited options rather
 than sending an unsupported `thinking` setting. Qwen uses `medium`; other named
@@ -154,7 +153,7 @@ Do not pin/order upstream hosts. Verify
 the effective variant/settings and no unexpected auxiliary model calls. Unsupported
 settings or an unavailable assigned model are operational blockers, not approval.
 
-Name every reviewer `R<n>: <model-short-name>`, for example `R1: Haiku`.
+Name every reviewer `R<n>: <model-short-name>`, for example `R1: DeepSeek`.
 Keep model labels distinguishable. Task ownership belongs in the brief and ledger,
 not the title. Titles never determine session correlation: each brief carries a
 unique opaque `Review-Run-ID` marker.
