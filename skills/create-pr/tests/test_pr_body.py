@@ -23,6 +23,14 @@ BODY = (
 )
 
 
+class TemplateTests(unittest.TestCase):
+    def test_fallback_matches_repository_template(self):
+        skill = SCRIPT.parents[1]
+        template = (skill.parents[1] / ".github/pull_request_template.md").read_bytes()
+        fallback = (skill / "SKILL.md").read_bytes().split(b"```markdown", 1)[1].split(b"```", 1)[0]
+        self.assertEqual(template, fallback.split(b"\n", 1)[1])
+
+
 class PrBodyTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

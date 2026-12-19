@@ -53,30 +53,47 @@ The user story must explain who needs what and why in everyday language that mos
 When no template exists, start with this exact structure:
 
 ```markdown
-# Categorise the PR
-<!-- Select at least one category from below that best describes this PR and what it does -->
+# Release Classification
+
+## Categories
+<!-- Select one or more categories and one version change. Release Drafter groups merged PRs by these labels. -->
 - [ ] `feature`
 - [ ] `bug`
 - [ ] `docs`
 - [ ] `security`
+- [ ] `dependencies`
 - [ ] `meta`
+## Version bump
+<!-- Patch is the default. Choose minor for new compatible features, major for breaking changes. -->
 - [ ] `patch`
 - [ ] `minor`
 - [ ] `major`
 
 # User story
 
+<!-- Who needs this change and why? -->
+
 # Summary
+
+<!-- Describe the change, any save or platform impact and the linked issue. -->
+
+## Test changes
+
+<!-- Give reproducible steps and expected results. Mention device, controls and build target when relevant. -->
+
+## Proof
+
+<!-- Record checks actually run, outcomes, screenshots and any gaps. -->
 
 ```
 
-For this categorisation block, whether provided by the repository or the fallback, mark exactly one of `feature`, `bug`, `docs`, `security`, or `meta`, and exactly one of `patch`, `minor`, or `major` with `[x]`. Leave the other six unchecked and preserve the backticked labels: repository automation uses them to assign PR labels and draft releases. Choose the category that best describes the main change; choose the release level using repository release conventions and compatibility impact (`patch` for compatible fixes, `minor` for compatible additions, `major` for breaking changes). Follow any different checkbox scheme in a repository template without replacing it with this block.
+For this release classification, mark one or more applicable categories and exactly one version bump with `[x]`. Preserve the backticked labels for release automation. Follow the selected template's checkbox rules and the repository's release conventions.
 
 Write a concise title and summary around the concrete problem and resulting behaviour. Include verification commands and actual results, and any material limitations or review decisions. Use existing template sections where they fit; otherwise append sections such as `## Verification` and `## Review notes`. Carry forward any caller-required content, including a manual test handoff, in the relevant section or an appended section. Keep the description aligned with the final diff rather than the conversation's chronology.
 
 Read and apply [review context](references/review-context.md) to preserve requirements, deliberate tradeoffs, exclusions, evidence gaps and recovery where relevant. Reuse the template's existing sections before appending `## Review context`. Verify that the submitted brief describes the final change and distinguishes completed verification from instructions for future manual testing.
 
-Include literal `## Proof` using [review-work's proof record](../review-work/references/proof.md), followed by the caller's `## Test changes` handoff and `## AI review` rendered from its ledger. Keep the AI review heading, merge policy, round headings and totals visible; each round's contents go inside a closed `<details>` panel. Put model name (without routing/company path), effort, verdict, elapsed time, tokens and cost in the round table. A separate scope table states **Full review** or **Incremental review** and a linked short-SHA range. The totals table groups every model across rounds and includes a summed total row. Keep estimates separate from billed spend, and missing evidence explicit. Include exclusion provenance and material limitations without transcripts. Use short linked commit hashes throughout the PR body, outside code spans; machine records retain full identities. Preserve historical ranges when updating a published PR; later fixes are not retrospectively AI-reviewed.
+Keep the selected template's section order. Include the caller's `## Test changes` handoff and `## Proof` using [review-work's proof record](../review-work/references/proof.md). Append `## AI review` rendered from the ledger. Keep the AI review heading, merge policy, round headings and totals visible; each round's contents go inside a closed `<details>` panel. Put model name (without routing/company path), effort, verdict, elapsed time, tokens and cost in the round table. A separate scope table states **Full review** or **Incremental review** and a linked short-SHA range. The totals table groups every model across rounds and includes a summed total row. Keep estimates separate from billed spend, and missing evidence explicit. Include exclusion provenance and material limitations without transcripts. Use short linked commit hashes throughout the PR body, outside code spans; machine records retain full identities. Preserve historical ranges when updating a published PR; later fixes are not retrospectively AI-reviewed.
 
 Preserve review-work's unified cost column, allocation-basis explanation and
 collapsed provider audit. Go costs include the used share of its subscription fee;
