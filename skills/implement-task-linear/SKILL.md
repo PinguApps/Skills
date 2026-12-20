@@ -39,7 +39,13 @@ Begin with a few short, precise bullets explaining the intended discovery and de
 
 Accept one or more unambiguous Linear issue identifiers or URLs. Ask for them when absent, resolve every supplied reference, and deduplicate references to the same issue. Keep a target ledger with each issue's identifier, URL, acceptance criteria, team/project IDs, workflow state IDs, estimate, implementation and verification coverage, and saved status. In the steps below, apply target-specific discovery and reconciliation to every issue in this ledger.
 
-Fetch each target's full description, status, labels, team, project, relation identifiers, comments, and requirement-bearing attachments. Record its exact team ID and project ID. If it has no project, ask the user to assign it or authorize assignment to a named project before inspecting surrounding Linear work.
+Fetch each target's full description, status, labels, team, project, relation identifiers, and requirement-bearing attachments. Record its exact team ID and project ID. If it has no project, ask the user to assign it or authorize assignment to a named project before inspecting surrounding Linear work.
+
+For each target, fetch every page of comments and replies, including every page within threads. Read each entry in full and consider every point in a single timeline across all threads, oldest to newest by creation time.
+
+Start with the ticket's requirements and acceptance criteria. Apply each comment and reply in turn. Comments override the ticket, and the most recent statement on each point wins. Include additions, apply removals and changes of order, and retain everything left unchanged. For example, if the ticket says A → B → C, a comment removes B and a later reply restores B after C, deliver A → C → B.
+
+Record the resulting requirements and acceptance criteria in the ledger. Use them as the target's scope throughout planning, implementation, verification, review and handoff. Ask about conflicts only when they remain material and unresolved after applying this precedence.
 
 Explicitly supplied targets may have different teams or projects; keep their boundaries separate. For each target, apply its own boundary to every related Linear issue read or mutation:
 
@@ -52,7 +58,7 @@ Resolve each target team's relevant workflow states, especially In Progress, Pre
 
 Use `linear-ticket`'s estimate discovery during this read-only phase. Carry the assessed estimates and rationale into every authorized target or related-issue update, including status changes.
 
-This step is complete when every supplied target is recorded with its acceptance criteria, team/project IDs, and usable workflow states.
+This step is complete when every target's full discussion has been accounted for and its resulting requirements, acceptance criteria, team/project IDs and usable workflow states are recorded.
 
 ## 2. Follow the provenance chain
 
