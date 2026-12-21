@@ -1,6 +1,16 @@
 {
   "decisionDate": "2026-12-19",
-  "goCostAllocation": {"monthlyFeeUSD": "40", "monthlyAllowanceUSD": "240", "billingSource": "go-plus", "verifiedOn": "2026-11-05"},
+  "goCostAllocation": {
+    "monthlyFeeUSD": "40", "billingSource": "go-plus", "ratesAsOf": "2026-12-21",
+    "usdPerMillion": {
+      "opencode-go/deepseek-v4.1-flash": {"input": "0.15", "cacheRead": "0.003", "output": "0.6", "monthlyLimitUSD": "200"},
+      "opencode-go/glm-5.3-flash": {"input": "0.15", "cacheRead": "0.03", "output": "0.5", "monthlyLimitUSD": "180"},
+      "opencode-go/hy4-flash": {"input": "0.07", "cacheRead": "0.003", "output": "0.281", "monthlyLimitUSD": "200"},
+      "opencode-go/kimi-k3.1-pro": {"input": "2", "cacheRead": "0.2", "cacheWrite": "2", "output": "10", "monthlyLimitUSD": "120"},
+      "opencode-go/minimax-m3.1-flash": {"input": "0.15", "cacheRead": "0.015", "output": "0.6", "monthlyLimitUSD": "80"},
+      "opencode-go/qwen4-max": {"input": "1.5", "cacheRead": "0.075", "cacheWrite": "1.875", "cacheWrite1h": "3", "output": "4.5", "monthlyLimitUSD": "60"}
+    }
+  },
   "documentationExtensions": [".md", ".markdown", ".mdown", ".mkd", ".json", ".jsonc", ".json5"],
   "bands": {
     "code": [["small", 500, 10], ["standard", 4000, 60], ["large", 10000, 120]],

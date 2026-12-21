@@ -351,32 +351,30 @@ reasoning. Input totals include cache tokens, which are also shown separately.
 Use the runtime journal's provider `usage.cost` and response IDs for actual
 billed totals. The collector requires a saved owned terminal T3 task and a terminal
 OpenCode session, so collection cannot silently cut off ongoing work. Serialize
-all ledger writes in the parent. OpenCode's catalogue estimate is separate and
-is never labelled billed spend. `--allow-estimate` can retain failed-run evidence
-when transport usage is unavailable; disclose that limitation in the PR. Missing
-usage is unavailable, never zero. Keep cost precision internally. Exclude
-implementation-agent and CI costs.
-For Go, collect `opencode.tokens` (input excludes cache; output includes reasoning),
-`billing_source`, `list_cost` and `allowance` alongside `usage.cost`. A complete
-covered receipt has $0 incremental cash, not missing usage. Preserve all raw
-receipts. In the report view, use one main `Cost USD` column for API cash plus
-Go allowance used / monthly weighted pool × monthly subscription fee. The current
-Go Plus basis is $40/$240 (`billing_source: go-plus`); 1% of the pool reports $0.40
-and 90% reports $36. Leave unused
-allowance unallocated. Use `opencode.allowance`, never infer the weighted share
-from list prices or rounded console gauges. Balance-backed Extra Usage contributes
-its actual cash charge, without a second allocation for the same usage.
+all ledger writes in the parent. Exclude implementation-agent and CI costs.
 
-`init` snapshots the policy's `goCostAllocation` into the ledger. Verify that basis
-against the subscribed plan and current weighted pool before first Go dispatch;
-retain it for historical rerenders. For an existing ledger, explicitly record a
-verified Go basis with `render --go-monthly-fee-usd 40 --go-monthly-allowance-usd 240 --go-billing-source go-plus`.
-A missing basis or different billing source leaves covered cost unavailable rather
-than zero. A changed plan needs its own verified fee, pool and billing source.
-Keep old ledgers on their recorded basis; explicit overrides are corrections,
-not a bulk migration of historical reports. [Allowance semantics](https://opencode.ai/v2/docs/console/api/inference#cost)
-and [the shared weighting explanation](https://github.com/anomalyco/opencode/issues/54875)
-support the recorded basis.
+For new ledgers, `init` snapshots `goCostAllocation` from [review-policy.json](review-policy.json).
+Use that snapshot for every Go allocation, even with complete receipts. No runtime
+price lookup or rate overrides. The fixed base rates and per-model Go Plus limits
+come from the [Go model catalogue](https://opencode.ai/inference/go/v1/models)
+and [shared allowance rules](https://opencode.ai/docs/go/#usage-limits).
+Update the policy explicitly when changing models or plans.
+
+`Cost USD` adds actual API balance charges to the estimated share of the $40 fee.
+Multiply uncached input, cache reads, cache writes and output by their respective
+USD rates per million tokens. Divide their sum by one million and multiply by
+$40 / model monthly limit. Charge writes at input price unless specified. Use
+Qwen's five-minute rate for writes of unknown lifetime. Exclude time-of-day
+multipliers. Leave unused allowance unallocated. This measures neither extra
+cash due nor savings.
+
+Use provider token counts first. When receipts are incomplete, collection
+automatically uses owned session tokens once and assumes Go coverage. If balance
+charges are present, count only receipted usage to avoid double counting. Label
+partial evidence and preserve missing amounts as unavailable when no tokens
+exist. Keep raw cash, list prices and weighted allowance separate in the audit.
+Historical ledgers retain their recorded allocation rules and separate catalogue
+estimates (`--allow-estimate`). Legacy fee/pool overrides apply only to those ledgers.
 
 Keep model/token/timing/scope table structure for PRInspector. Reports containing
 Go use six decimal places for costs, so small model contributions remain visible;

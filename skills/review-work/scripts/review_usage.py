@@ -92,7 +92,7 @@ def correlate(executable, run, directory):
     return matches[0]
 
 
-def reported_usage(messages, expected_model, expected_effort=None):
+def reported_usage(messages, expected_model, expected_effort=None, fixed=False):
     totals = {'input': 0, 'output': 0, 'reasoning': 0, 'cacheRead': 0, 'cacheWrite': 0}
     cost = Decimal('0')
     ids = set()
@@ -111,7 +111,7 @@ def reported_usage(messages, expected_model, expected_effort=None):
         if expected_effort and (model.get('variant') or 'default') != expected_effort:
             raise ValueError('Unexpected review effort: ' + str(model))
         tokens = message.get('tokens')
-        if tokens is None or message.get('cost') is None or (
+        if not tokens or (fixed and not {'input', 'output'} <= tokens.keys()) or (not fixed and message.get('cost') is None) or (
                 message['type'] == 'assistant' and not message.get('time', {}).get('completed')):
             # Streaming/tool-only messages without usage must not turn into $0.
             missing.append(identifier)
@@ -120,12 +120,14 @@ def reported_usage(messages, expected_model, expected_effort=None):
             totals[target] += tokens.get(source, 0)
         totals['cacheRead'] += tokens.get('cache', {}).get('read', 0)
         totals['cacheWrite'] += tokens.get('cache', {}).get('write', 0)
-        cost += Decimal(str(message['cost']))
+        if not fixed:
+            cost += amount(message['cost'])
     # OpenCode 2.1.4 usage.ts uses visibleOutputTokens, separately from reasoning.
     # OpenRouter completion_tokens already includes reasoning; never add it there.
     totals['input'] += totals['cacheRead'] + totals['cacheWrite']
     totals['output'] += totals['reasoning']
-    return {**totals, 'costUSD': str(cost), 'billed': False, 'source': 'OpenCode catalogue estimate, not billed spend',
+    return {**totals, 'costUSD': None if fixed else str(cost), 'billed': False,
+            'source': 'OpenCode session tokens' if fixed else 'OpenCode catalogue estimate, not billed spend',
             'messageIDs': sorted(ids), 'missingUsageMessageIDs': missing if ids else ['no-usage-messages']}
 
 
@@ -203,6 +205,7 @@ def billed_usage(records, run, session_id):
     cost = Decimal('0')
     go = run['model'].startswith('opencode-go/')
     list_cost, allowance = Decimal('0'), Decimal('0')
+    covered = dict.fromkeys((*totals, 'cacheWrite1h'), 0)
     billing_sources = set()
     generation_ids, missing = set(), []
     peak_prompt, compaction_calls = 0, 0
@@ -235,6 +238,10 @@ def billed_usage(records, run, session_id):
             list_cost += normalized['listCostUSD']
             allowance += normalized['allowanceUSD']
             billing_sources.add(normalized['billingSource'])
+            if normalized['billingSource'] != 'balance':
+                for key in totals:
+                    covered[key] += normalized[key]
+                covered['cacheWrite1h'] += amount(value['opencode']['tokens']['cache_write_1h'], integer=True)
             prompt = normalized['input']
         else:
             if value.get('prompt_tokens') is None or value.get('completion_tokens') is None:
@@ -255,6 +262,7 @@ def billed_usage(records, run, session_id):
             'peakPromptTokens': peak_prompt, 'modelCalls': len(requests), 'compactionCalls': compaction_calls,
             'generationIDs': sorted(generation_ids), 'missingUsageMessageIDs': missing}
     if go:
+        result['coveredTokens'] = covered
         result['goUsage'] = {'listCostUSD': str(list_cost), 'allowanceUSD': str(allowance),
                              'billingSources': sorted(billing_sources)}
     if missing:
@@ -384,10 +392,41 @@ def incomplete(run):
     return usage is None or usage.get('costUSD') is None or bool(usage.get('missingUsageMessageIDs')) or bool(run.get('accountingIncomplete'))
 
 
+def fixed_allocation(run, basis, captured):
+    rates = basis['usdPerMillion'][run['model']]
+    receipt = captured if captured.get('billed') else run.get('partialBilledUsage') or {}
+    sources = set(receipt.get('goUsage', {}).get('billingSources', []))
+    if sources - {'balance', basis['billingSource']}:
+        raise ValueError('Unexpected Go plan for fixed allocation')
+    # Never price the same tokens as both balance and subscription usage.
+    counts = receipt['coveredTokens'] if 'balance' in sources else captured
+    read, write = (amount(counts[k], integer=True) for k in ('cacheRead', 'cacheWrite'))
+    hour = receipt.get('coveredTokens', {}).get('cacheWrite1h', 0) if receipt is captured else 0
+    uncached = amount(counts['input'], integer=True) - read - write
+    if uncached < 0 or hour > write:
+        raise ValueError('Inconsistent Go cache counts')
+    write_rate = rates.get('cacheWrite', rates['input'])
+    price = (uncached * amount(rates['input']) + read * amount(rates['cacheRead'])
+             + (write - hour) * amount(write_rate) + hour * amount(rates.get('cacheWrite1h', write_rate))
+             + amount(counts['output'], integer=True) * amount(rates['output'])) / 1_000_000
+    cost = amount(receipt.get('costUSD', 0)) + price * amount(basis['monthlyFeeUSD']) / amount(rates['monthlyLimitUSD'])
+    return {**run, 'usage': {**captured, 'costUSD': str(cost), 'allocated': True,
+                             'source': 'Pinned Go rates × recorded tokens + recorded balance charges'}}
+
+
 def allocated_run(run, basis):
     """Build the report view without rewriting authoritative cash receipts."""
     captured = run.get('usage')
-    if not run['model'].startswith('opencode-go/') or not captured or not captured.get('billed'):
+    if not run['model'].startswith('opencode-go/'):
+        return run
+    if basis and 'usdPerMillion' in basis:
+        partial = run.get('partialBilledUsage') or {}
+        if not captured or (not captured.get('billed') and not (captured['input'] or captured['output'])):
+            captured = partial if partial.get('generationIDs') else None
+        if 'balance' in partial.get('goUsage', {}).get('billingSources', []):
+            captured = partial
+        return fixed_allocation(run, basis, captured) if captured else {**run, 'usage': None}
+    if not captured or not captured.get('billed'):
         return run
     go = captured.get('goUsage') or {}
     sources = set(go.get('billingSources', []))
@@ -405,6 +444,10 @@ def allocated_run(run, basis):
                            'source': captured['source'] + '; Go fee allocated by monthly allowance share'}}
 
 
+def main_cost(usage):
+    return bool(usage.get('billed') or usage.get('allocated'))
+
+
 def totals_row(label, runs, include_estimates, format_cost=money):
     values = []
     for key in ('input', 'cacheRead', 'cacheWrite', 'output'):
@@ -412,7 +455,7 @@ def totals_row(label, runs, include_estimates, format_cost=money):
         partial = len(known) != len(runs) or any(incomplete(r) for r in runs)
         values.append((f'{sum(known):,}' + (' (partial)' if partial else '')) if known else 'unavailable')
     for billed in ([True, False] if include_estimates else [True]):
-        evidence = [r['usage'] for r in runs if r.get('usage') and r['usage'].get('costUSD') is not None and bool(r['usage'].get('billed')) == billed]
+        evidence = [r['usage'] for r in runs if r.get('usage') and r['usage'].get('costUSD') is not None and main_cost(r['usage']) == billed]
         if evidence:
             values.append(format_cost(sum((Decimal(u['costUSD']) for u in evidence), Decimal('0'))))
         else:
@@ -455,7 +498,11 @@ def render(ledger):
     runs_view = [allocated_run(r, basis) for r in raw_runs]
     format_cost = (lambda value: money(value, 6)) if go else money
     if go:
-        if basis:
+        if basis and 'usdPerMillion' in basis:
+            lines += [f"Cost USD includes API cash and estimated Go allocation at fixed {basis['ratesAsOf']} base rates.",
+                      f"Go allocation = token value × ${basis['monthlyFeeUSD']} / model monthly limit. Peak pricing excluded.",
+                      "Missing receipts assume Go coverage. Unused allowance stays unallocated. Actual receipts appear separately.", '']
+        elif basis:
             lines += [f"Cost basis: API cash charges + Go allowance used / ${cell(basis['monthlyAllowanceUSD'])} × ${cell(basis['monthlyFeeUSD'])} monthly fee.",
                       'Go cost is subscription allocation, not an extra cash charge. Unused allowance stays unallocated.', '']
         else:
@@ -483,14 +530,14 @@ def render(ledger):
                 continue
             if usage.get('costUSD') is None:
                 pass
-            elif usage.get('billed'):
+            elif main_cost(usage):
                 round_billed_rows += 1
                 billed_subtotal += Decimal(usage['costUSD'])
             else:
                 estimated = True
                 estimate_subtotal += Decimal(usage['costUSD'])
             counts = ['unavailable' if usage.get(key) is None else f'{usage[key]:,}' for key in ('input', 'cacheRead', 'cacheWrite', 'output')]
-            qualifier = '' if usage.get('billed') else ' estimate'
+            qualifier = ' estimate' if usage.get('allocated') or not usage.get('billed') else ''
             displayed_cost = format_cost(usage['costUSD']) + qualifier if usage.get('costUSD') is not None else 'unavailable'
             lines.append(prefix + ' | '.join(counts) + f" | {displayed_cost} |")
         billed_total += billed_subtotal
@@ -501,7 +548,7 @@ def render(ledger):
         sources = sorted({r['usage']['source'] for r in runs if r.get('usage')})
         lines += ['', 'Cost sources: ' + '; '.join(cell(source) for source in sources) + '.' if sources else 'Cost source: unavailable.', '',
                   ('**Round review cost subtotal: ' if go else '**Round billed subtotal: ') + (format_cost(billed_subtotal) if round_billed_rows else 'unavailable') + '**', '']
-        if any(r.get('usage') and not r['usage'].get('billed') for r in runs):
+        if any(r.get('usage') and not main_cost(r['usage']) for r in runs):
             lines += ['**Round estimate subtotal (not billed): ' + format_cost(estimate_subtotal) + '**', '']
         lines += go_table([r for r in raw_runs if (r['round'], r.get('roundLabel', str(r['round']))) == (round_number, label)])
         lines += ['</details>', '']
@@ -604,11 +651,12 @@ def main():
         run['timing'] = session_timing(session)
         run['status'] = state['status']
         try:
-            estimate = reported_usage(messages, run['model'], run['effort'])
+            fixed = run['model'] in ledger.get('goCostAllocation', {}).get('usdPerMillion', {})
+            estimate = reported_usage(messages, run['model'], run['effort'], fixed)
             run['openCodeEstimate'] = estimate
             journal = Path(args.ledger).parent / (run['id'] + '.transport.jsonl')
             records = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()] if journal.exists() else []
-            collect_usage(run, records, session['id'], estimate, args.allow_estimate)
+            collect_usage(run, records, session['id'], estimate, args.allow_estimate or fixed)
         except ValueError as error:
             run['accountingError'] = str(error)
             run['usage'] = None
@@ -622,6 +670,8 @@ def main():
         if bool(args.go_monthly_fee_usd) != bool(args.go_monthly_allowance_usd):
             raise ValueError('Provide both Go allocation amounts together')
         if args.go_monthly_fee_usd:
+            if 'usdPerMillion' in ledger.get('goCostAllocation', {}):
+                raise ValueError('Legacy allocation overrides cannot replace pinned rates')
             fee, pool = amount(args.go_monthly_fee_usd), amount(args.go_monthly_allowance_usd)
             if pool == 0:
                 raise ValueError('Monthly Go allowance must be positive')
