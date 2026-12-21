@@ -146,6 +146,42 @@ class UsageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'different review session'):
             usage.collect_usage(run, [{'event': 'bound', 'sessionID': 'foreign'}], 'session', estimate, True)
 
+    def test_fixed_rates_recover_pr52_without_catalogue_or_billing_cost(self):
+        basis = usage.POLICY['goCostAllocation']
+        self.assertEqual({m['id'] for m in usage.POLICY['models'].values()}, set(basis['usdPerMillion']))
+        model = 'opencode-go/deepseek-v4.1-flash'
+        message = self.message('one')
+        message.pop('cost')
+        message.update(model={'providerID': 'opencode-go', 'id': model.split('/')[1]},
+                       tokens={'input': 64236, 'cache': {'read': 287579}, 'output': 18485})
+        estimate = usage.reported_usage([message], model, fixed=True)
+        run = {'model': model, 'effort': 'high', 'round': 1, 'from': 'base', 'head': 'head'}
+        usage.collect_usage(run, [], 'session', estimate, True)
+        report = usage.render({'mergePolicy': 'automatic', 'goCostAllocation': basis, 'runs': [run]})
+        self.assertIn('18,485 | $0.004318 estimate', report)
+        self.assertIn('18,485 (partial) | $0.004318 |', report)
+        self.assertIn('Recorded review cost subtotal: $0.004318', report)
+        self.assertIn('Accounting incomplete', report)
+        self.assertFalse(run['usage']['billed'])
+        estimate.update(input=0, output=0, cacheRead=0)
+        self.assertIsNone(usage.allocated_run(run, basis)['usage'])
+
+    def test_fixed_rates_split_cache_lifetimes_and_preserve_balance_cash(self):
+        run = {'model': 'opencode-go/qwen4-max', 'effort': 'high'}
+        records = [{'event': 'guard', 'tools': ['pingu_review_source']}]
+        for source, cash in [('go-plus', 0), ('balance', 1)]:
+            common = {**run, 'sessionID': 'session', 'requestID': source}
+            value = {'cost': cash, 'opencode': {'billing_source': source, 'list_cost': 99, 'allowance': 99,
+                     'tokens': {'input': 1000000, 'cache_read': 1000000, 'cache_write_5m': 1000000,
+                                'cache_write_1h': 1000000, 'output': 1000000, 'reasoning': 500000}}}
+            records.extend([{**common, 'event': 'request', 'kind': 'primary'},
+                            {**common, 'event': 'response', 'status': 200},
+                            {**common, 'event': 'usage', 'generationID': source, 'usage': value}])
+        run['usage'] = usage.billed_usage(records, run, 'session')
+        view = usage.allocated_run(run, usage.POLICY['goCostAllocation'])
+        self.assertEqual(usage.Decimal('8.30'), usage.Decimal(view['usage']['costUSD']))
+        self.assertEqual('1', run['usage']['costUSD'])
+
     def test_go_cash_list_price_and_allowance_are_separate_for_both_protocols(self):
         run = {'model': 'opencode-go/glm-5.3-flash', 'effort': 'high'}
         common = {'requestID': 'call', 'sessionID': 'session', **run}
@@ -224,7 +260,7 @@ class UsageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'allowance must be positive'):
             usage.render({'mergePolicy': 'manual', 'goCostAllocation': {**basis, 'monthlyAllowanceUSD': '0'}, 'runs': [go]})
 
-    def test_allocation_basis_is_snapshotted_and_explicitly_migrated(self):
+    def test_fixed_basis_is_snapshotted_and_protected_from_legacy_overrides(self):
         with tempfile.TemporaryDirectory(prefix='review-cost-basis-') as directory:
             root = Path(directory)
             ledger, scope, output = root/'ledger.json', root/'scope.json', root/'report.md'
@@ -237,8 +273,9 @@ class UsageTests(unittest.TestCase):
                 self.assertEqual(saved['goCostAllocation']['monthlyFeeUSD'], usage.load(ledger)['goCostAllocation']['monthlyFeeUSD'])
             with patch('sys.argv', ['review_usage.py', '--ledger', str(ledger), 'render', '--output', str(output),
                                    '--go-monthly-fee-usd', '10', '--go-monthly-allowance-usd', '60', '--go-billing-source', 'go']):
-                usage.main()
-            self.assertEqual({'monthlyFeeUSD': '10', 'monthlyAllowanceUSD': '60', 'billingSource': 'go'}, usage.load(ledger)['goCostAllocation'])
+                with self.assertRaisesRegex(ValueError, 'pinned rates'):
+                    usage.main()
+            self.assertEqual(saved, usage.load(ledger))
 
     def test_plus_allocation_and_explicit_source_override_preserve_historical_basis(self):
         basis = {'monthlyFeeUSD': '40', 'monthlyAllowanceUSD': '240', 'billingSource': 'go-plus'}

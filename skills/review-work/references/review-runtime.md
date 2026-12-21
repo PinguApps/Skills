@@ -133,10 +133,9 @@ provider usage, a generation ID and successful response for every physical reque
 has complete billing evidence even when OpenCode cancels after that final usage
 event instead of draining to EOF. Missing/unfinished transport evidence is
 explicitly unavailable; retain it rather than manufacturing a zero or using an
-estimate as billed spend. `--allow-estimate` retains incomplete provider evidence
-separately and uses only a labelled OpenCode estimate when available; guard breaches
-and foreign-model/session evidence still fail. Billed and estimated subtotals are
-reported separately. Neither estimate recovery nor quota supplies review approval.
+estimate as billed spend. Current Go ledgers automatically use session tokens
+when receipts are incomplete. Guard breaches and foreign-model/session evidence
+still fail. Neither estimate recovery nor quota supplies review approval.
 
 Go receipts additionally require `opencode.billing_source`, `list_cost`, `tokens`
 and, for covered requests, `allowance`. Normalize Go input by adding uncached input,
