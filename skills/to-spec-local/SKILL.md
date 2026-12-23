@@ -1,13 +1,10 @@
 ---
 name: to-spec-local
 description: Wrap the installed to-spec skill to synthesize an in-repository Markdown specification that can be used as the primary source for to-linear.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # To Spec Local
-
-Run only on an explicit user invocation or a direct call from another skill.
-A matching plain-English request alone does not invoke this skill.
 
 > **TimeSpace overrides all workflow defaults.** Before setup or delegation, check
 > the [project restrictions](../complete-work/references/timespace.md) for each
