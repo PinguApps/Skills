@@ -1,13 +1,10 @@
 ---
 name: linear-ticket
 description: Create or update a Linear ticket, including its description, metadata, estimate, native relations, and saved-field verification. Use for ticket writes within other Linear workflows too.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Linear Ticket
-
-Run only on an explicit user invocation or a direct call from another skill.
-A matching plain-English request alone does not invoke this skill.
 
 Own the rules for creating and updating individual Linear tickets. Use the Linear MCP server. A calling workflow owns its scope, authorization, scheduling and execution order; this skill supplies ticket drafting, metadata, mutation and verification. Read it before drafting or writing tickets. If unavailable, resolve that prerequisite before writing.
 

@@ -1,13 +1,10 @@
 ---
 name: test-changes
 description: Explain how to manually inspect and test the work just completed in this conversation, using PowerShell commands where commands are needed.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Test Changes
-
-Run only on an explicit user invocation or a direct call from another skill.
-A matching plain-English request alone does not invoke this skill.
 
 When called within implementation, read and apply complete-work's
 [continuation and stopping contract](../complete-work/SKILL.md#continuation-and-stopping-contract).
